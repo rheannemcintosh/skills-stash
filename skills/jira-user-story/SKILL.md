@@ -1,0 +1,149 @@
+---
+name: jira-user-story
+description: Write and create a Jira User Story work item, the type used for work that gives a user something new they can see or do, such as a new page, view, button, form field, setting or piece of history. Use this skill whenever someone asks for a User Story, a "story for X", "as a user I want…", or a ticket for a feature or change a user would notice. Do not use it for technical work with no direct user value (a Coding Task if it ends in a pull request, a Task if not), or for fixing something broken (a Bug).
+---
+
+# Jira User Story
+
+A **User Story** is work that gives the **user something new they can see or do**. It is written entirely from the user's side: what they want, why, and how they will know it works. **Nothing technical goes in a User Story.**
+
+Every User Story has a **summary**, a **one-sentence description**, and five fields filled in separately: **Why**, **User Stories**, **Acceptance Criteria**, **Blockers** and **Notes**. A User Story has **no Definition of Done and no Technical Decisions**.
+
+`references/examples.md` has finished User Stories to copy the shape and tone from. `references/adf.md` has the exact ADF for each field. Get the Acceptance Criteria table exactly right: it is the field most often broken.
+
+## Step 1: Check it is a User Story
+
+Ask: **will a user notice this, and be able to see or do something new?**
+
+- **Yes:** it is a User Story. Carry on.
+- **It fixes something that used to work, or should have:** it is a **Bug**.
+- **No, it is technical groundwork** (a table, an API integration, a refactor): it is a **Coding Task**, or a **Task** if there is no pull request. If the story needs that groundwork, it goes in its own work item, and the story's Blockers waits on it.
+
+If the request mixes the two, split it: the user-facing part is the story, the technical part a Coding Task. If it is unclear, ask rather than guess.
+
+## Step 2: Gather what's missing
+
+Before drafting, make sure you know:
+
+- the **space key** (e.g. `CC`) and the **application name** (e.g. _Calendar Cockpit_);
+- the **parent epic**, if there is one;
+- **who the user is** in this story, and what they're doing when they need it;
+- the rules the user will meet: limits, what's optional, what happens when something goes wrong, what other users can't see.
+
+If the app is to hand, look at the screens the story touches so the criteria use the names the user sees. Ask for any rule you can't work out. Don't invent limits, wording or behaviour: the criteria are what the work is checked against.
+
+## Step 3: Write the summary
+
+- **Title Case**, no full stop, starting with what **the user does**: `Add a Description to a Category`, `See the Changes Made to a Sub-Category`, `View a Day's Calendar Items as Blocks Placed to the Minute`, `Add the Starter Categories From an Empty Categories Page`.
+- Use the words the user sees in the app, not the names in the code.
+- No italics or code marks in the summary.
+
+## Step 4: Write the description
+
+**One sentence** saying what the user gets, in plain words:
+
+- `The user can give each of their categories a short description of what it is for, so they can see it at a glance and _Calendar Cockpit_ knows more about it than just its name.`
+- `Shows a history of the changes made to each sub-category in _Calendar Cockpit_.`
+
+Put the **application name in italics** every time it appears, and other product names the same way (`_Jev_`). No code marks, file names or technical terms.
+
+## Step 5: Fill the fields
+
+### Why
+
+One paragraph on the value **to the user**, readable by anyone. Say what is hard, missing or easy to get wrong today, and what this changes. Third person or passive: never "I" or "me". Keep it short: two or three sentences is normal.
+
+### User Stories
+
+A bullet list, **one bullet per story**. Most items have one; add another when the work serves a second need or a second kind of user (CC-69, CC-58). Each bullet is **one paragraph** with a hard break between its three parts, the keywords in bold:
+
+> **As a** user managing my categories,
+> **I want to** describe what each one is for,
+> **So that** I can see what belongs in it, and my calendar items are matched to the right one.
+
+- Make the user specific when it helps: "a user managing my sub-categories", "a new user with no categories".
+- Write the want in the user's own words, and the "so that" as the real reason, not a restatement of the want.
+- `**I want**` without "to" is fine when it reads better ("**I want** each calendar item drawn exactly as long as it really is").
+
+### Acceptance Criteria
+
+**One table**, two columns with bold headers, **Acceptance Criteria** and **Notes / Mockups**, with _Jira_'s number column turned on. Don't add a number column of your own. One row per criterion.
+
+**The criterion cell** is **one paragraph** with a hard break before each keyword:
+
+> **GIVEN** I'm creating or editing a category
+> **WHEN** I enter a description and save
+> **THEN** the description is saved with the category.
+
+- **GIVEN**, **WHEN**, **THEN** in bold capitals, each on its own line. **AND** is optional, on its own line, after THEN (or after GIVEN for a second condition).
+- Write in the **first person**, as the user: "I'm on…", "I click…", "I see…".
+- Use concrete examples where they make the rule clear: `a calendar item from 09:07 to 09:23`, `"120 / 255"`.
+- End the criterion with a **full stop**.
+- Never put GIVEN, WHEN and THEN on one line.
+
+**The notes cell** is a **plain paragraph**, one or more short sentences, not a list. Use it for the detail a builder needs that isn't the rule itself: where something appears, limits, the exact wording or format, what existing data does, and links to other work items. Write `N/A.` when there's nothing to add.
+
+**Cover more than the happy path.** Between them, the rows usually cover:
+
+1. the main thing the user can now do;
+2. what is optional, and what leaving it empty does;
+3. changing or clearing it afterwards;
+4. limits and what the user is told when they hit one;
+5. what happens when something slips past the screen, or two tabs disagree;
+6. empty states (no items yet, nothing to show);
+7. other users: what they **can't** see or do;
+8. accessibility, such as keyboard focus and what a screen reader hears;
+9. knock-on effects elsewhere in the app, such as history entries.
+
+Only include the rows that apply. Each row tests one thing.
+
+**Nothing technical.** No table or column names, classes, routes, API calls, `.env` keys or status codes, in any field. Describe what the user sees. Naming an outside source the user would recognise ("Results come from TMDB") is fine.
+
+### Blockers
+
+A bullet list of what the story is waiting for, linking other work items: `[CC-119](…) needs to be merged first.` If nothing, a single bullet: `N/A.`
+
+### Notes
+
+A bullet list of anything useful that fits nowhere else, such as later stories that build on this one (`_Jev_ uses the description when suggesting a sub-category in CC-127…`). Otherwise a single bullet: `N/A.`
+
+### Leave these alone
+
+- A User Story has **no Definition of Done or Technical Decisions**. Leave those fields empty.
+- **Actual Start Date** and **Actual End Date** are filled in when the work is done (the day the pull request is opened and the day it is merged), not when the story is created.
+- Never change the story's **status**. The owner moves it themselves.
+
+## Step 6: Show the draft, then create it
+
+1. **Show the draft** to the user: the summary, the description, each field as markdown, and the Acceptance Criteria as a table. Wait for their go-ahead or changes.
+2. **Create the work item** with issue type `User Story` in the given space, with the summary, the description (markdown is fine) and the parent epic if there is one.
+3. **Fill the five fields** on the new work item, each as its own ADF document (see `references/adf.md`). Always send the Acceptance Criteria table as **ADF**: a markdown table loses the line breaks inside its cells. On the `rheanne-mcintosh.atlassian.net` site the field IDs are:
+
+   | Field | ID |
+   |---|---|
+   | Why | `customfield_10111` |
+   | User Stories | `customfield_10120` |
+   | Acceptance Criteria | `customfield_10121` |
+   | Blockers | `customfield_10123` |
+   | Notes | `customfield_10124` |
+
+   On any other site, look the fields up by name in the User Story type's create metadata first: IDs differ between sites.
+
+4. **Read it back** with those field IDs. Check every field has content, and that in the Acceptance Criteria each **WHEN** and **THEN** starts its own line. Some tools' markdown output hides line breaks inside table cells, so if it looks run together, read the rendered field before changing anything. Fix anything that didn't save.
+5. Give the user the work item's key and link.
+
+Any tool that can call the Jira REST API works: an Atlassian MCP connector (`createJiraIssue`, `editJiraIssue`, `getJiraIssue`) or `POST /rest/api/3/issue` and `PUT /rest/api/3/issue/{key}` directly. If no Jira tool is available, give the user the draft and the JSON payload from `references/adf.md` instead.
+
+## Checklist before finishing
+
+- It is really a User Story: the user can see or do something new.
+- The summary is Title Case, starts with what the user does, and has no full stop.
+- The description is one sentence, with the application name in italics.
+- Why is one paragraph, third person, about the value to the user.
+- Every User Stories bullet has bold **As a** / **I want to** / **So that**, separated by hard breaks.
+- The Acceptance Criteria table has its number column on and exactly two columns with bold headers.
+- Every criterion is one paragraph, first person, with **GIVEN** / **WHEN** / **THEN** (and any **AND**) on their own lines, ending in a full stop.
+- Every notes cell is a plain paragraph or `N/A.`.
+- The criteria cover more than the happy path.
+- Nothing technical in any field, and no Definition of Done or Technical Decisions.
+- Blockers and Notes are filled in, with `N/A.` when empty.
