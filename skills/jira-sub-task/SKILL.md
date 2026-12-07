@@ -9,7 +9,7 @@ A **Sub-task** is a **smaller piece of a work item that already exists**: one st
 
 Every Sub-task has a **parent**, a **summary**, a **one-sentence description**, and two fields filled in separately: **Blockers** and **Notes**. A Sub-task has **no Why, Definition of Done or Technical Decisions**.
 
-`references/examples.md` has finished Sub-tasks to copy the shape and tone from. `references/adf.md` has the exact ADF for each field.
+`references/examples.md` has finished Sub-tasks to copy the shape and tone from. `references/adf.md` has the exact ADF for each field. `scripts/check_work_item.py` checks a draft's layout against the rules for this type in `scripts/rules.json`.
 
 ## Step 1: Check it is a Sub-task
 
@@ -65,7 +65,7 @@ A bullet list of anything useful that fits nowhere else. When the Sub-task is ne
 
 ## Step 6: Show the draft, then create it
 
-1. **Show the draft** to the user: the parent key, the summary, the description and each field as markdown. When there are several Sub-tasks, show them all together. Wait for their go-ahead or changes.
+1. **Check the draft, then show it.** Write the draft as markdown laid out like `references/examples.md`, save it to a file and run `python3 scripts/check_work_item.py <draft>.md` from this skill's folder. It needs only _Python_ 3, with nothing to install. Fix everything it lists and run it again until it passes, then show the draft to the user: the parent key, the summary, the description and each field as markdown. When there are several Sub-tasks, show them all together. Wait for their go-ahead or changes.
 2. **Create the work item** with issue type `Sub-task` in the parent's space, with the parent set, the summary and the description (markdown is fine for one sentence).
 3. **Fill the two fields** on the new work item, each as its own ADF document (see `references/adf.md`). On the `rheanne-mcintosh.atlassian.net` site the field IDs are:
 
@@ -76,7 +76,7 @@ A bullet list of anything useful that fits nowhere else. When the Sub-task is ne
 
    On any other site, look the fields up by name in the Sub-task type's create metadata first: IDs differ between sites.
 
-4. **Read it back** and check the parent is set, both fields have content, the description is still one sentence, and the names are still in italics. Fix anything that didn't save.
+4. **Read it back** and check the parent is set, both fields have content, the description is still one sentence, and the names are still in italics. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads both REST API ADF and connector markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists.
 5. Give the user each work item's key and link.
 
 Any tool that can call the Jira REST API works: an Atlassian MCP connector (`createJiraIssue`, `editJiraIssue`, `getJiraIssue`) or `POST /rest/api/3/issue` and `PUT /rest/api/3/issue/{key}` directly. If no Jira tool is available, give the user the draft and the JSON payload from `references/adf.md` instead.
@@ -89,3 +89,4 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - Blockers and Notes are filled in, with `N/A.` when empty, and Blockers links any sibling it waits on.
 - Why, Definition of Done and Technical Decisions are left empty.
 - Sibling Sub-tasks don't overlap, and together they cover the parent.
+- `scripts/check_work_item.py` passes on the draft and on the read-back.

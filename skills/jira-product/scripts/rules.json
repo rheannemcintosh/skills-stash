@@ -1,0 +1,32 @@
+{
+  "type": "Product",
+  "summary": {
+    "must_start_with": [
+      "Define",
+      "Create"
+    ]
+  },
+  "description": {
+    "pattern": " — ",
+    "message": "must name the deliverable, then an em dash (—), then what it contains and what it is for."
+  },
+  "fields": {
+    "Desired Outcome": {
+      "shape": "lead_in_bullets",
+      "lead_in_pattern": "^A pull request containing .+ covering:$",
+      "lead_in_message": "the lead-in must read \"A pull request containing <files> covering:\"."
+    },
+    "Blockers": {
+      "shape": "bullets",
+      "allow_na": true
+    },
+    "Notes": {
+      "shape": "bullets",
+      "allow_na": true
+    }
+  },
+  "optional": [
+    "Label",
+    "Parent"
+  ]
+}

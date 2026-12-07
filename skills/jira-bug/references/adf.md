@@ -103,9 +103,9 @@ When creating with `POST /rest/api/3/issue`, all fields can go in one request. W
         { "type": "text", "text": ", so a lost or replaced device's passkey can't be taken off the account." }
       ] }
     ] },
-    "<replication-steps-id>": { "type": "doc", "version": 1, "content": [ "…Replication Steps…" ] },
-    "<expected-behaviour-id>": { "type": "doc", "version": 1, "content": [ "…Expected Behaviour…" ] },
-    "<actual-behaviour-id>": { "type": "doc", "version": 1, "content": [ "…Actual Behaviour…" ] },
+    "customfield_10190": { "type": "doc", "version": 1, "content": [ "…Replication Steps…" ] },
+    "customfield_10191": { "type": "doc", "version": 1, "content": [ "…Expected Behaviour…" ] },
+    "customfield_10192": { "type": "doc", "version": 1, "content": [ "…Actual Behaviour…" ] },
     "customfield_10123": { "type": "doc", "version": 1, "content": [ "…Blockers…" ] },
     "customfield_10124": { "type": "doc", "version": 1, "content": [ "…Notes…" ] }
   }

@@ -9,7 +9,7 @@ A **Bug** is something that **used to work, or should work, and doesn't**. The f
 
 Every Bug has a **summary**, a **one-sentence description**, and five fields filled in separately: **Replication Steps**, **Expected Behaviour**, **Actual Behaviour**, **Blockers** and **Notes**. None of these go in the description as headings. A Bug has **no Why, Definition of Done, Technical Decisions or acceptance criteria table**.
 
-`references/examples.md` has finished Bugs to copy the shape and tone from. `references/adf.md` has the exact ADF for each field.
+`references/examples.md` has finished Bugs to copy the shape and tone from. `references/adf.md` has the exact ADF for each field. `scripts/check_work_item.py` checks a draft's layout against the rules for this type in `scripts/rules.json`.
 
 ## Step 1: Check it is a Bug
 
@@ -91,21 +91,21 @@ A bullet list of anything useful that fits nowhere else: a known cause, a workar
 
 ## Step 6: Show the draft, then create it
 
-1. **Show the draft** to the user: the summary, the description and each field as markdown. Wait for their go-ahead or changes.
+1. **Check the draft, then show it.** Write the draft as markdown laid out like `references/examples.md`, save it to a file and run `python3 scripts/check_work_item.py <draft>.md` from this skill's folder. It needs only _Python_ 3, with nothing to install. Fix everything it lists and run it again until it passes, then show the draft to the user: the summary, the description and each field as markdown. Wait for their go-ahead or changes.
 2. **Create the work item** with issue type `Bug` in the given space, with the summary, the description (markdown is fine for one sentence) and the parent epic if there is one.
-3. **Fill the five fields** on the new work item, each as its own ADF document (see `references/adf.md`). Look the field IDs up by name in the Bug type's create metadata (`GET /rest/api/3/issue/createmeta/{space}/issuetypes/{id}`). On the `rheanne-mcintosh.atlassian.net` site the shared ones are:
+3. **Fill the five fields** on the new work item, each as its own ADF document (see `references/adf.md`). On the `rheanne-mcintosh.atlassian.net` site the field IDs are:
 
    | Field | ID |
    |---|---|
-   | Replication Steps | look up by name |
-   | Expected Behaviour | look up by name |
-   | Actual Behaviour | look up by name |
+   | Replication Steps | `customfield_10190` |
+   | Expected Behaviour | `customfield_10191` |
+   | Actual Behaviour | `customfield_10192` |
    | Blockers | `customfield_10123` |
    | Notes | `customfield_10124` |
 
-   If Replication Steps, Expected Behaviour or Actual Behaviour isn't on the Bug screen, stop and tell the user the field needs adding in _Jira_ first. Don't fall back to putting them in the description.
+   On any other site, look the fields up by name in the Bug type's create metadata first (`GET /rest/api/3/issue/createmeta/{space}/issuetypes/{id}`): IDs differ between sites. If Replication Steps, Expected Behaviour or Actual Behaviour isn't on the Bug screen, stop and tell the user the field needs adding in _Jira_ first. Don't fall back to putting them in the description.
 
-4. **Read it back** with those field IDs and check every field has content, the description is still one sentence, and the names are still in italics. Fix anything that didn't save.
+4. **Read it back** with those field IDs and check every field has content, the description is still one sentence, and the names are still in italics. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads both REST API ADF and connector markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists.
 5. Give the user the work item's key and link.
 
 Any tool that can call the Jira REST API works: an Atlassian MCP connector (`createJiraIssue`, `editJiraIssue`, `getJiraIssue`) or `POST /rest/api/3/issue` and `PUT /rest/api/3/issue/{key}` directly. If no Jira tool is available, give the user the draft and the JSON payload from `references/adf.md` instead.
@@ -120,3 +120,4 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - Actual Behaviour quotes the error or failure exactly.
 - Blockers and Notes are filled in, with `N/A.` when empty.
 - No Why, Definition of Done, Technical Decisions or acceptance criteria, and nothing from these fields in the description.
+- `scripts/check_work_item.py` passes on the draft and on the read-back.

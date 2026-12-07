@@ -1,0 +1,27 @@
+{
+  "type": "User Story",
+  "fields": {
+    "Why": {
+      "shape": "paragraph"
+    },
+    "User Stories": {
+      "shape": "user_stories"
+    },
+    "Acceptance Criteria": {
+      "shape": "acceptance_criteria"
+    },
+    "Blockers": {
+      "shape": "bullets",
+      "allow_na": true
+    },
+    "Notes": {
+      "shape": "bullets",
+      "allow_na": true
+    }
+  },
+  "optional": [
+    "Label",
+    "Parent"
+  ],
+  "no_code_marks": true
+}

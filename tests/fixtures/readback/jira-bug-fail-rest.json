@@ -1,0 +1,239 @@
+{
+ "key": "CC-125",
+ "fields": {
+  "summary": "Passkey Removal Fails on SQL Server",
+  "description": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "Removing a passkey from the Security settings page in "
+      },
+      {
+       "type": "text",
+       "text": "Calendar Cockpit",
+       "marks": [
+        {
+         "type": "em"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": " fails on "
+      },
+      {
+       "type": "text",
+       "text": "SQL Server",
+       "marks": [
+        {
+         "type": "em"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": ", so a lost or replaced device's passkey can't be taken off the account."
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10190": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "Run "
+          },
+          {
+           "type": "text",
+           "text": "Calendar Cockpit",
+           "marks": [
+            {
+             "type": "em"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": " against "
+          },
+          {
+           "type": "text",
+           "text": "SQL Server",
+           "marks": [
+            {
+             "type": "em"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "Sign in as a user with at least one passkey."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "Open the Security settings page."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "Remove one of your own passkeys."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10191": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "The passkey is deleted and you are returned to the Security settings page, which no longer lists it."
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10192": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "The request is refused with a "
+      },
+      {
+       "type": "text",
+       "text": "403 Forbidden",
+       "marks": [
+        {
+         "type": "code"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": ", even though the passkey belongs to the signed-in user, and the passkey is still listed."
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10123": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "N/A."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10124": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "N/A."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10111": null,
+  "customfield_10112": null,
+  "customfield_10113": null
+ },
+ "_expect": [
+  "Replication Steps: must be a numbered list, not a bullet list."
+ ]
+}
