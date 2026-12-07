@@ -77,6 +77,9 @@ SITE_FIELD_IDS = {
     "customfield_10123": "Blockers",
     "customfield_10124": "Notes",
     "customfield_10156": "Updates",
+    "customfield_10190": "Replication Steps",
+    "customfield_10191": "Expected Behaviour",
+    "customfield_10192": "Actual Behaviour",
 }
 
 FIELD_LINE = re.compile(r"^\*\*(?P<name>[A-Z][A-Za-z /]*?):\*\*\s*(?P<rest>.*)$")
@@ -751,7 +754,7 @@ def main(argv=None):
     parser.add_argument("--rules", default=str(Path(__file__).with_name("rules.json")),
                         help="rules for the work item type (default: rules.json next to this script)")
     parser.add_argument("--field", action="append", default=[], metavar="ID=NAME",
-                        help="map a Jira field ID to a field name, e.g. customfield_10200=Replication Steps")
+                        help="map a Jira field ID to a field name, e.g. customfield_10190=Replication Steps")
     parser.add_argument("--json", action="store_true", help="print the results as JSON")
     args = parser.parse_args(argv)
 

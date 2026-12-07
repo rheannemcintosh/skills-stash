@@ -1,9 +1,11 @@
 # Broken Epics
 
-Each section has one mistake. The `expect` comment names the problem the check must report, and the test fails if it reports anything else.
+Each section has a mistake in it. The comment under its heading has one `expect:` line for each problem the check must report, and the test fails if it reports anything else.
 
 ## Goal in two sentences
-<!-- expect: Goal: must be one sentence, not 2. -->
+<!--
+expect: Goal: must be one sentence, not 2.
+-->
 
 **Summary:** Patch PHP to 8.4.28
 
@@ -29,7 +31,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Out of Scope left empty
-<!-- expect: Out of Scope: can't be `N/A.` -->
+<!--
+expect: Out of Scope: can't be `N/A.`
+-->
 
 **Summary:** Patch PHP to 8.4.28
 
@@ -55,8 +59,10 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Four-sentence description and Technical Decisions filled
-<!-- expect: Description: must be at most 3 sentences, not 4. -->
-<!-- expect: Technical Decisions: must be left empty: an Epic has no Technical Decisions. -->
+<!--
+expect: Description: must be at most 3 sentences, not 4.
+expect: Technical Decisions: must be left empty: an Epic has no Technical Decisions.
+-->
 
 **Summary:** Patch PHP to 8.4.28
 
@@ -85,7 +91,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Scope bullet without a full stop
-<!-- expect: Scope: bullet 2 must end in a full stop. -->
+<!--
+expect: Scope: bullet 2 must end in a full stop.
+-->
 
 **Summary:** Patch PHP to 8.4.28
 

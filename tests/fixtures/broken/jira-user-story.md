@@ -1,9 +1,11 @@
 # Broken User Stories
 
-Each section has one mistake. The `expect` comment names the problem the check must report, and the test fails if it reports anything else.
+Each section has a mistake in it. The comment under its heading has one `expect:` line for each problem the check must report, and the test fails if it reports anything else.
 
 ## GIVEN, WHEN and THEN on one line
-<!-- expect: Acceptance Criteria: row 1: the criterion must be one paragraph with **GIVEN**, **WHEN** and **THEN** -->
+<!--
+expect: Acceptance Criteria: row 1: the criterion must be one paragraph with **GIVEN**, **WHEN** and **THEN**
+-->
 
 **Summary:** Add a Description to a Category
 
@@ -27,7 +29,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Story as a plain sentence
-<!-- expect: User Stories: bullet 1 must read **As a** -->
+<!--
+expect: User Stories: bullet 1 must read **As a**
+-->
 
 **Summary:** Add a Description to a Category
 
@@ -51,8 +55,10 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Own number column
-<!-- expect: Acceptance Criteria: the header row must be Acceptance Criteria | Notes / Mockups, not # | Acceptance Criteria | Notes / Mockups. -->
-<!-- expect: Acceptance Criteria: row 1 has 3 cells, not 2. -->
+<!--
+expect: Acceptance Criteria: the header row must be Acceptance Criteria | Notes / Mockups, not # | Acceptance Criteria | Notes / Mockups.
+expect: Acceptance Criteria: row 1 has 3 cells, not 2.
+-->
 
 **Summary:** Add a Description to a Category
 
@@ -76,8 +82,10 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Notes cell as lines, criterion without a full stop
-<!-- expect: Acceptance Criteria: row 1: the criterion must end in a full stop. -->
-<!-- expect: Acceptance Criteria: row 1: the notes cell must be one plain paragraph -->
+<!--
+expect: Acceptance Criteria: row 1: the criterion must end in a full stop.
+expect: Acceptance Criteria: row 1: the notes cell must be one plain paragraph
+-->
 
 **Summary:** Add a Description to a Category
 
@@ -101,8 +109,10 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Technical detail and a Definition of Done
-<!-- expect: Definition of Done: must be left empty: a User Story has no Definition of Done. -->
-<!-- expect: Definition of Done: must have no code marks -->
+<!--
+expect: Definition of Done: must be left empty: a User Story has no Definition of Done.
+expect: Definition of Done: must have no code marks
+-->
 
 **Summary:** Add a Description to a Category
 

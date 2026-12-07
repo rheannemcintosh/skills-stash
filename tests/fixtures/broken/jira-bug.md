@@ -1,9 +1,11 @@
 # Broken Bugs
 
-Each section has one mistake. The `expect` comment names the problem the check must report, and the test fails if it reports anything else.
+Each section has a mistake in it. The comment under its heading has one `expect:` line for each problem the check must report, and the test fails if it reports anything else.
 
 ## Replication Steps as bullets
-<!-- expect: Replication Steps: must be a numbered list, not a bullet list. -->
+<!--
+expect: Replication Steps: must be a numbered list, not a bullet list.
+-->
 
 **Summary:** Passkey Removal Fails on SQL Server
 
@@ -24,7 +26,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Summary names the fix
-<!-- expect: Summary: must not start with "Fix" -->
+<!--
+expect: Summary: must not start with "Fix"
+-->
 
 **Summary:** Fix Passkey Removal on SQL Server
 
@@ -45,8 +49,10 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Step without a full stop, Why filled in
-<!-- expect: Replication Steps: step 2 must end in a full stop. -->
-<!-- expect: Why: must be left empty: a Bug has no Why. -->
+<!--
+expect: Replication Steps: step 2 must end in a full stop.
+expect: Why: must be left empty: a Bug has no Why.
+-->
 
 **Summary:** Passkey Removal Fails on SQL Server
 
@@ -69,7 +75,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Actual Behaviour missing its full stop
-<!-- expect: Actual Behaviour: must end in a full stop. -->
+<!--
+expect: Actual Behaviour: must end in a full stop.
+-->
 
 **Summary:** Passkey Removal Fails on SQL Server
 

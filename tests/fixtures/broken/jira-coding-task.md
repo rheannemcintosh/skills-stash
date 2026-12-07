@@ -1,9 +1,11 @@
 # Broken Coding Tasks
 
-Each section has one mistake. The `expect` comment names the problem the check must report, and the test fails if it reports anything else.
+Each section has a mistake in it. The comment under its heading has one `expect:` line for each problem the check must report, and the test fails if it reports anything else.
 
 ## Three-sentence description
-<!-- expect: Description: must be at most 2 sentences, not 3. -->
+<!--
+expect: Description: must be at most 2 sentences, not 3.
+-->
 
 **Summary:** Upgrade PHP to 8.4.27
 
@@ -24,7 +26,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Sections put in the description
-<!-- expect: Description: must be one paragraph, with no headings: each section has its own field. -->
+<!--
+expect: Description: must be one paragraph, with no headings: each section has its own field.
+-->
 
 **Summary:** Set Up the Jev Emoji Suggestions
 
@@ -47,7 +51,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Why split into two paragraphs
-<!-- expect: Why: must be one paragraph, not 2. -->
+<!--
+expect: Why: must be one paragraph, not 2.
+-->
 
 **Summary:** Set Up the Jev Emoji Suggestions
 
@@ -70,7 +76,9 @@ Asking from the server keeps the _Jev_ API key private.
 * N/A.
 
 ## Acceptance criteria on a Coding Task
-<!-- expect: Acceptance Criteria: must be left empty: a Coding Task has no Acceptance Criteria. -->
+<!--
+expect: Acceptance Criteria: must be left empty: a Coding Task has no Acceptance Criteria.
+-->
 
 **Summary:** Set Up the Jev Emoji Suggestions
 

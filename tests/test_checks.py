@@ -4,7 +4,7 @@
 
 * Every example in a skill's `references/examples.md` must pass.
 * Every section of `tests/fixtures/broken/<skill>.md` must fail with exactly
-  the problems named in its `<!-- expect: ... -->` comments.
+  the problems listed on the `expect:` lines of the comment under its heading.
 * Every `tests/fixtures/readback/<skill>-pass-*.json` must pass, and every
   `<skill>-fail-*.json` must fail with exactly the problems in its `_expect`.
 * Every skill's copy of the checks must match `shared/check_work_item.py`.
@@ -20,7 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 SKILLS = sorted(p.parent.parent.name for p in ROOT.glob("skills/*/scripts/rules.json"))
-EXPECT = re.compile(r"<!--\s*expect:\s*(.*?)\s*-->")
+EXPECT = re.compile(r"^expect:\s*(.+?)\s*$", re.M)
+COMMENT = re.compile(r"<!--(.*?)-->", re.S)
 
 
 def run_check(skill, path):
@@ -42,7 +43,7 @@ def expectations(markdown):
     expected = {}
     for section in re.split(r"^## ", markdown, flags=re.M)[1:]:
         title = section.splitlines()[0].strip()
-        expected[title] = EXPECT.findall(section)
+        expected[title] = [e for c in COMMENT.findall(section) for e in EXPECT.findall(c)]
     return expected
 
 

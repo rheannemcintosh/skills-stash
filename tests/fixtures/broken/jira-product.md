@@ -1,9 +1,11 @@
 # Broken Product Work Items
 
-Each section has one mistake. The `expect` comment names the problem the check must report, and the test fails if it reports anything else.
+Each section has a mistake in it. The comment under its heading has one `expect:` line for each problem the check must report, and the test fails if it reports anything else.
 
 ## Description without the em dash
-<!-- expect: Description: must name the deliverable, then an em dash -->
+<!--
+expect: Description: must name the deliverable, then an em dash
+-->
 
 **Summary:** Define the Product Vision
 
@@ -19,7 +21,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Desired Outcome without a lead-in
-<!-- expect: Desired Outcome: must be a lead-in sentence ending in a colon, then a bullet list. -->
+<!--
+expect: Desired Outcome: must be a lead-in sentence ending in a colon, then a bullet list.
+-->
 
 **Summary:** Define the Product Vision
 
@@ -35,7 +39,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Summary with the wrong verb
-<!-- expect: Summary: must start with "Define" or "Create". -->
+<!--
+expect: Summary: must start with "Define" or "Create".
+-->
 
 **Summary:** Write the Product Vision
 
@@ -51,7 +57,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Lead-in that doesn't name the files
-<!-- expect: Desired Outcome: the lead-in must read "A pull request containing <files> covering:". -->
+<!--
+expect: Desired Outcome: the lead-in must read "A pull request containing <files> covering:".
+-->
 
 **Summary:** Define the Product Vision
 

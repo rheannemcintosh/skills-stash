@@ -1,9 +1,11 @@
 # Broken Sub-tasks
 
-Each section has one mistake. The `expect` comment names the problem the check must report, and the test fails if it reports anything else.
+Each section has a mistake in it. The comment under its heading has one `expect:` line for each problem the check must report, and the test fails if it reports anything else.
 
 ## Definition of Done filled in
-<!-- expect: Definition of Done: must be left empty: a Sub-task has no Definition of Done. -->
+<!--
+expect: Definition of Done: must be left empty: a Sub-task has no Definition of Done.
+-->
 
 **Summary:** Create the Space
 
@@ -19,7 +21,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Notes missing
-<!-- expect: Notes: is missing or empty. -->
+<!--
+expect: Notes: is missing or empty.
+-->
 
 **Summary:** Create the Space
 
@@ -29,7 +33,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Description without a full stop
-<!-- expect: Description: must end in a full stop. -->
+<!--
+expect: Description: must end in a full stop.
+-->
 
 **Summary:** Create the Space
 
@@ -42,7 +48,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Field written twice
-<!-- expect: Blockers: appears more than once. -->
+<!--
+expect: Blockers: appears more than once.
+-->
 
 **Summary:** Create the Space
 

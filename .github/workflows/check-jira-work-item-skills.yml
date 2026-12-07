@@ -1,4 +1,4 @@
-name: Check Work Item Skills
+name: Check Jira Work Item Skills
 
 on:
   pull_request:

@@ -1,9 +1,11 @@
 # Broken Tasks
 
-Each section has one mistake. The `expect` comment names the problem the check must report, and the test fails if it reports anything else.
+Each section has a mistake in it. The comment under its heading has one `expect:` line for each problem the check must report, and the test fails if it reports anything else.
 
 ## Missing full stop on a bullet
-<!-- expect: Definition of Done: bullet 2 must end in a full stop. -->
+<!--
+expect: Definition of Done: bullet 2 must end in a full stop.
+-->
 
 **Summary:** Create the GitHub Repository
 
@@ -25,7 +27,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Two-sentence description
-<!-- expect: Description: must be one sentence, not 2. -->
+<!--
+expect: Description: must be one sentence, not 2.
+-->
 
 **Summary:** Create the GitHub Repository
 
@@ -46,7 +50,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Why written as a list
-<!-- expect: Why: must be a paragraph, not a bullet list. -->
+<!--
+expect: Why: must be a paragraph, not a bullet list.
+-->
 
 **Summary:** Create the GitHub Repository
 
@@ -68,7 +74,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Empty Blockers written as a paragraph without a full stop
-<!-- expect: Blockers: must be a bullet list, not a paragraph. -->
+<!--
+expect: Blockers: must be a bullet list, not a paragraph.
+-->
 
 **Summary:** Create the GitHub Repository
 
@@ -88,7 +96,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Notes as "None"
-<!-- expect: Notes: write an empty field as `N/A.`, not `None`. -->
+<!--
+expect: Notes: write an empty field as `N/A.`, not `None`.
+-->
 
 **Summary:** Create the GitHub Repository
 
@@ -109,9 +119,11 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * None
 
 ## Summary with a full stop and code marks, Technical Decisions missing
-<!-- expect: Summary: must not end in a full stop. -->
-<!-- expect: Summary: must have no italics, bold or code marks. -->
-<!-- expect: Technical Decisions: is missing or empty. -->
+<!--
+expect: Summary: must not end in a full stop.
+expect: Summary: must have no italics, bold or code marks.
+expect: Technical Decisions: is missing or empty.
+-->
 
 **Summary:** Create the `skills-stash` Repository.
 
@@ -129,7 +141,9 @@ Each section has one mistake. The `expect` comment names the problem the check m
 * N/A.
 
 ## Definition of Done left as N/A
-<!-- expect: Definition of Done: can't be `N/A.` -->
+<!--
+expect: Definition of Done: can't be `N/A.`
+-->
 
 **Summary:** Create the GitHub Repository
 
