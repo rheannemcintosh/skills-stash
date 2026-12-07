@@ -1,0 +1,276 @@
+{
+ "key": "SS-4",
+ "fields": {
+  "summary": "Create the GitHub Repository",
+  "issuetype": {
+   "name": "Task"
+  },
+  "parent": {
+   "key": "SS-1"
+  },
+  "labels": [],
+  "description": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "Create the "
+      },
+      {
+       "type": "text",
+       "text": "GitHub",
+       "marks": [
+        {
+         "type": "em"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": " repository for "
+      },
+      {
+       "type": "text",
+       "text": "Skills Stash",
+       "marks": [
+        {
+         "type": "em"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": ", and clone it locally."
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10111": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "A repository of its own gives "
+      },
+      {
+       "type": "text",
+       "text": "Skills Stash",
+       "marks": [
+        {
+         "type": "em"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": " one place where every skill is kept, versioned and reviewed, instead of being scattered across folders."
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10112": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "The "
+          },
+          {
+           "type": "text",
+           "text": "skills-stash",
+           "marks": [
+            {
+             "type": "code"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": " repository exists on "
+          },
+          {
+           "type": "text",
+           "text": "GitHub",
+           "marks": [
+            {
+             "type": "em"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": " under the "
+          },
+          {
+           "type": "text",
+           "text": "rheannemcintosh",
+           "marks": [
+            {
+             "type": "code"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": " account."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "The repository is cloned locally, on "
+          },
+          {
+           "type": "text",
+           "text": "main",
+           "marks": [
+            {
+             "type": "code"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": ", with nothing uncommitted."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10113": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "Name the repository "
+          },
+          {
+           "type": "text",
+           "text": "skills-stash",
+           "marks": [
+            {
+             "type": "code"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": ", so it matches the app's name and the "
+          },
+          {
+           "type": "text",
+           "text": "SS",
+           "marks": [
+            {
+             "type": "code"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": " space."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10123": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "N/A."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10124": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "N/A."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10114": null,
+  "customfield_10121": null
+ }
+}

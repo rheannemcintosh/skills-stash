@@ -1,0 +1,496 @@
+{
+ "key": "CC-143",
+ "fields": {
+  "summary": "Add a Description to a Category",
+  "description": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "The user can give each of their categories a short description of what it is for, so they can see it at a glance and "
+      },
+      {
+       "type": "text",
+       "text": "Calendar Cockpit",
+       "marks": [
+        {
+         "type": "em"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": " knows more about it than just its name."
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10111": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "paragraph",
+     "content": [
+      {
+       "type": "text",
+       "text": "A name like \"Everyday\" or \"Life Admin\" doesn't always say what goes in it. A short description captures what the user means by each category."
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10120": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "As a",
+           "marks": [
+            {
+             "type": "strong"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": " user managing my categories,"
+          },
+          {
+           "type": "hardBreak"
+          },
+          {
+           "type": "text",
+           "text": "I want to",
+           "marks": [
+            {
+             "type": "strong"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": " describe what each one is for,"
+          },
+          {
+           "type": "hardBreak"
+          },
+          {
+           "type": "text",
+           "text": "So that",
+           "marks": [
+            {
+             "type": "strong"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": " I can see what belongs in it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10121": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "table",
+     "attrs": {
+      "isNumberColumnEnabled": true,
+      "layout": "default"
+     },
+     "content": [
+      {
+       "type": "tableRow",
+       "content": [
+        {
+         "type": "tableHeader",
+         "attrs": {},
+         "content": [
+          {
+           "type": "paragraph",
+           "content": [
+            {
+             "type": "text",
+             "text": "Acceptance Criteria",
+             "marks": [
+              {
+               "type": "strong"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "tableHeader",
+         "attrs": {},
+         "content": [
+          {
+           "type": "paragraph",
+           "content": [
+            {
+             "type": "text",
+             "text": "Notes / Mockups",
+             "marks": [
+              {
+               "type": "strong"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "tableRow",
+       "content": [
+        {
+         "type": "tableCell",
+         "attrs": {},
+         "content": [
+          {
+           "type": "paragraph",
+           "content": [
+            {
+             "type": "text",
+             "text": "GIVEN",
+             "marks": [
+              {
+               "type": "strong"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": " I'm creating or editing a category"
+            },
+            {
+             "type": "hardBreak"
+            },
+            {
+             "type": "text",
+             "text": "WHEN ",
+             "marks": [
+              {
+               "type": "strong"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": "I enter a description and save"
+            },
+            {
+             "type": "hardBreak"
+            },
+            {
+             "type": "text",
+             "text": "THEN",
+             "marks": [
+              {
+               "type": "strong"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": " the description is saved with the category."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "tableCell",
+         "attrs": {},
+         "content": [
+          {
+           "type": "paragraph",
+           "content": [
+            {
+             "type": "text",
+             "text": "Shown as a text box under the name. Plain text, up to 255 characters."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "tableRow",
+       "content": [
+        {
+         "type": "tableCell",
+         "attrs": {},
+         "content": [
+          {
+           "type": "paragraph",
+           "content": [
+            {
+             "type": "text",
+             "text": "GIVEN",
+             "marks": [
+              {
+               "type": "strong"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": " the description is already 255 characters"
+            },
+            {
+             "type": "hardBreak"
+            },
+            {
+             "type": "text",
+             "text": "WHEN ",
+             "marks": [
+              {
+               "type": "strong"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": "I try to type or paste more"
+            },
+            {
+             "type": "hardBreak"
+            },
+            {
+             "type": "text",
+             "text": "THEN",
+             "marks": [
+              {
+               "type": "strong"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": " nothing more is added"
+            },
+            {
+             "type": "hardBreak"
+            },
+            {
+             "type": "text",
+             "text": "AND",
+             "marks": [
+              {
+               "type": "strong"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": " I'm told the description cannot be longer than 255 characters."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "tableCell",
+         "attrs": {},
+         "content": [
+          {
+           "type": "paragraph",
+           "content": [
+            {
+             "type": "text",
+             "text": "The message goes away once I delete a character."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "tableRow",
+       "content": [
+        {
+         "type": "tableCell",
+         "attrs": {},
+         "content": [
+          {
+           "type": "paragraph",
+           "content": [
+            {
+             "type": "text",
+             "text": "GIVEN",
+             "marks": [
+              {
+               "type": "strong"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": " a category has a description"
+            },
+            {
+             "type": "hardBreak"
+            },
+            {
+             "type": "text",
+             "text": "WHEN ",
+             "marks": [
+              {
+               "type": "strong"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": "I clear it and save"
+            },
+            {
+             "type": "hardBreak"
+            },
+            {
+             "type": "text",
+             "text": "THEN",
+             "marks": [
+              {
+               "type": "strong"
+              }
+             ]
+            },
+            {
+             "type": "text",
+             "text": " the category no longer has a description."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "tableCell",
+         "attrs": {},
+         "content": [
+          {
+           "type": "paragraph",
+           "content": [
+            {
+             "type": "text",
+             "text": "N/A."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10123": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "N/A."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10124": {
+   "type": "doc",
+   "version": 1,
+   "content": [
+    {
+     "type": "bulletList",
+     "content": [
+      {
+       "type": "listItem",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "Jev",
+           "marks": [
+            {
+             "type": "em"
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": " uses the description when suggesting a sub-category in "
+          },
+          {
+           "type": "text",
+           "text": "CC-127",
+           "marks": [
+            {
+             "type": "link",
+             "attrs": {
+              "href": "https://rheanne-mcintosh.atlassian.net/browse/CC-127"
+             }
+            }
+           ]
+          },
+          {
+           "type": "text",
+           "text": "."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "customfield_10112": null,
+  "customfield_10113": null
+ }
+}

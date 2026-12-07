@@ -9,7 +9,7 @@ A **Dependency Update** bumps the versions of the packages and tools an app depe
 
 Every Dependency Update has a **summary**, a **one-sentence description**, one field filled in separately, **Updates** (a table of packages), a **label**, and the year's _Dependabot_ epic as its **parent**. It has **no Why, Definition of Done, Technical Decisions, Blockers or Notes**.
 
-`references/examples.md` has finished Dependency Updates to copy from. `references/adf.md` has the exact ADF for the description and the Updates table.
+`references/examples.md` has finished Dependency Updates to copy from. `references/adf.md` has the exact ADF for the description and the Updates table. `scripts/check_work_item.py` checks a draft's layout against the rules for this type in `scripts/rules.json`.
 
 ## Step 1: Check whether one already exists
 
@@ -99,10 +99,10 @@ The year's _Dependabot_ epic, named `Dependabot Updates for <YYYY>` after the ye
 
 ## Step 6: Show the draft, then create it
 
-1. **Show the draft** to the user: the summary, the description, the Updates table, the label and the parent. Wait for their go-ahead or changes.
+1. **Check the draft, then show it.** Write the draft as markdown laid out like `references/examples.md`, save it to a file and run `python3 scripts/check_work_item.py <draft>.md` from this skill's folder. It needs only _Python_ 3, with nothing to install. Fix everything it lists and run it again until it passes, then show the draft to the user: the summary, the description, the Updates table, the label and the parent. Wait for their go-ahead or changes.
 2. **Create the work item** with issue type `Dependency Update` in the given space, with the summary, the description, the label and the parent. On the `rheanne-mcintosh.atlassian.net` site the Updates field is `customfield_10156`; on any other site, look it up by name in the Dependency Update type's create metadata first, since IDs differ between sites.
 3. **Fill Updates** as an ADF table (see `references/adf.md`). Markdown tables don't always convert, so send ADF.
-4. **Read it back** with `customfield_10156` and check the table has every package, the versions are in code marks, and the names in the description are still in italics. Fix anything that didn't save.
+4. **Read it back** with `customfield_10156` and check the table has every package, the versions are in code marks, and the names in the description are still in italics. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads both REST API ADF and connector markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists.
 5. **Link the pull request**: rename it to `<KEY> | <summary>` (e.g. `CC-150 | Bump npm Dependencies [26-12-05]`), so _GitHub for Jira_ links the two, and label it with the epic as `<EPIC KEY> | <epic summary>`. _Dependabot_'s branch names can't be changed, so the title is the only link. Ask before editing the pull request if the user only asked for the work item.
 6. Give the user the work item's key and link.
 
@@ -117,3 +117,4 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - Updates has one row per package, every name and version in code marks.
 - The `dependabot_` label and the year's epic are set.
 - No Why, Definition of Done, Technical Decisions, Blockers or Notes.
+- `scripts/check_work_item.py` passes on the draft and on the read-back.

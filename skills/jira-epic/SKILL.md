@@ -9,7 +9,7 @@ An **Epic** is a **large body of work** that groups other work items toward **on
 
 Every Epic has a **summary**, a **short description**, and seven fields filled in separately: **Goal**, **Value**, **Scope**, **Out of Scope**, **Exit Criteria**, **Blockers** and **Notes**. None of these go in the description as headings. An Epic has **no Why, Definition of Done or Technical Decisions**.
 
-`references/examples.md` has finished Epics to copy the shape and tone from. `references/adf.md` has the exact ADF for each field.
+`references/examples.md` has finished Epics to copy the shape and tone from. `references/adf.md` has the exact ADF for each field. `scripts/check_work_item.py` checks a draft's layout against the rules for this type in `scripts/rules.json`.
 
 ## Step 1: Check it is an Epic
 
@@ -112,7 +112,7 @@ A bullet list of anything useful that fits nowhere else, such as the list of CVE
 
 ## Step 6: Show the draft, then create it
 
-1. **Show the draft** to the user: the summary, the description and each field as markdown. Wait for their go-ahead or changes.
+1. **Check the draft, then show it.** Write the draft as markdown laid out like `references/examples.md`, save it to a file and run `python3 scripts/check_work_item.py <draft>.md` from this skill's folder. It needs only _Python_ 3, with nothing to install. Fix everything it lists and run it again until it passes, then show the draft to the user: the summary, the description and each field as markdown. Wait for their go-ahead or changes.
 2. **Create the work item** with issue type `Epic` in the given space, with the summary, the description (markdown is fine) and any dates the user gave.
 3. **Fill the seven fields** on the new work item, each as its own ADF document (see `references/adf.md`). On the `rheanne-mcintosh.atlassian.net` site the field IDs are:
 
@@ -130,7 +130,7 @@ A bullet list of anything useful that fits nowhere else, such as the list of CVE
 
    On any other site, look the fields up by name in the Epic type's create metadata first: IDs differ between sites.
 
-4. **Read it back** with those field IDs and check every field has content, the description is unchanged, and names and code are still marked. Fix anything that didn't save.
+4. **Read it back** with those field IDs and check every field has content, the description is unchanged, and names and code are still marked. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads both REST API ADF and connector markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists.
 5. Give the user the Epic's key and link. If they want the work items under it next, write each one with its own skill (`jira-user-story`, `jira-coding-task`, `jira-task`) with this Epic as the parent.
 
 Any tool that can call the Jira REST API works: an Atlassian MCP connector (`createJiraIssue`, `editJiraIssue`, `getJiraIssue`) or `POST /rest/api/3/issue` and `PUT /rest/api/3/issue/{key}` directly. If no Jira tool is available, give the user the draft and the JSON payload from `references/adf.md` instead.
@@ -146,3 +146,4 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - Every Exit Criterion is a checkable end state for the whole Epic.
 - Blockers and Notes are filled in, with `N/A.` when empty.
 - No Why, Definition of Done or Technical Decisions, and nothing from these sections in the description.
+- `scripts/check_work_item.py` passes on the draft and on the read-back.

@@ -1,0 +1,26 @@
+{
+  "type": "Task",
+  "fields": {
+    "Why": {
+      "shape": "paragraph"
+    },
+    "Definition of Done": {
+      "shape": "bullets"
+    },
+    "Technical Decisions": {
+      "shape": "bullets"
+    },
+    "Blockers": {
+      "shape": "bullets",
+      "allow_na": true
+    },
+    "Notes": {
+      "shape": "bullets",
+      "allow_na": true
+    }
+  },
+  "optional": [
+    "Label",
+    "Parent"
+  ]
+}

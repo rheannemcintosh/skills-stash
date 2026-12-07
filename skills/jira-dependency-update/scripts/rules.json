@@ -1,0 +1,27 @@
+{
+  "type": "Dependency Update",
+  "summary": {
+    "pattern": "Bump .+ Dependencies \\[\\d{2}-\\d{2}-\\d{2}\\]",
+    "message": "must read \"Bump <Ecosystem> Dependencies [YY-MM-DD]\"."
+  },
+  "description": {
+    "pattern": "^Bump the _[^_]+_ (group|dependencies) in _[^_]+_ with \\d+ updates?\\.$",
+    "message": "must read \"Bump the _<Ecosystem>_ group in _<Application>_ with <N> updates.\" (or \"dependencies\" in place of \"group\" when not grouped)."
+  },
+  "fields": {
+    "Updates": {
+      "shape": "updates_table"
+    }
+  },
+  "required": [
+    "Parent"
+  ],
+  "optional": [
+    "Label",
+    "Parent"
+  ],
+  "extra_checks": [
+    "updates_count",
+    "dependabot_labels"
+  ]
+}

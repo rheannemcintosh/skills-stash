@@ -1,0 +1,36 @@
+{
+  "type": "Epic",
+  "article": "an",
+  "description": {
+    "max_sentences": 3
+  },
+  "fields": {
+    "Goal": {
+      "shape": "sentence"
+    },
+    "Value": {
+      "shape": "paragraph"
+    },
+    "Scope": {
+      "shape": "bullets"
+    },
+    "Out of Scope": {
+      "shape": "bullets"
+    },
+    "Exit Criteria": {
+      "shape": "bullets"
+    },
+    "Blockers": {
+      "shape": "bullets",
+      "allow_na": true
+    },
+    "Notes": {
+      "shape": "bullets",
+      "allow_na": true
+    }
+  },
+  "optional": [
+    "Label",
+    "Parent"
+  ]
+}

@@ -1,0 +1,26 @@
+name: Check Work Item Skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Format checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Shared checks are the same in every skill
+        run: python3 tools/sync_checks.py --check
+
+      - name: Examples pass and broken examples fail
+        run: python3 -m unittest discover -s tests -v

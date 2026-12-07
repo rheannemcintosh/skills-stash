@@ -1,0 +1,31 @@
+{
+  "type": "Bug",
+  "summary": {
+    "must_not_start_with": [
+      "Fix"
+    ]
+  },
+  "fields": {
+    "Replication Steps": {
+      "shape": "numbered"
+    },
+    "Expected Behaviour": {
+      "shape": "paragraph"
+    },
+    "Actual Behaviour": {
+      "shape": "paragraph"
+    },
+    "Blockers": {
+      "shape": "bullets",
+      "allow_na": true
+    },
+    "Notes": {
+      "shape": "bullets",
+      "allow_na": true
+    }
+  },
+  "optional": [
+    "Label",
+    "Parent"
+  ]
+}

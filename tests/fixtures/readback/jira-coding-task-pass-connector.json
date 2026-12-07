@@ -1,0 +1,46 @@
+{
+ "issues": {
+  "nodes": [
+   {
+    "key": "SS-16",
+    "fields": {
+     "summary": "Add Format Checks to the Jira Work Item Skills",
+     "issuetype": {
+      "name": "Coding Task"
+     },
+     "parent": {
+      "key": "SS-2"
+     },
+     "labels": [],
+     "description": "Add a script to every _Jira_ work item skill in _Skills Stash_ that checks a drafted work item is laid out correctly before it is created.",
+     "customFields": {
+      "Why": {
+       "id": "customfield_10111",
+       "value": "The skills describe how each field should look, but an agent following them can still slip, such as leaving off a full stop or writing a list as a paragraph, and the mistake is only spotted once the work item is in _Jira_. A script that checks the layout before anything is created catches these every time, and building the checks for every skill at once keeps the rules the same across all of them."
+      },
+      "Definition of Done": {
+       "id": "customfield_10112",
+       "value": "* Every _Jira_ work item skill in `skills-stash` has a script in its `scripts` folder that checks a drafted work item and lists anything laid out wrongly.\n* Each script passes on every example in its skill's `references` folder and fails on an example with a mistake in it.\n\n"
+      },
+      "Technical Decisions": {
+       "id": "customfield_10113",
+       "value": "* Write the scripts in _Python_ with only the standard library, so any agent that can run code can use them without installing anything.\n\n"
+      },
+      "Rank": {
+       "id": "customfield_10019",
+       "value": "0|i001yr:"
+      },
+      "Blockers": {
+       "id": "customfield_10123",
+       "value": "* Waits for the work item skills in [SS-8](https://rheanne-mcintosh.atlassian.net/browse/SS-8) to be merged.\n\n"
+      },
+      "Notes": {
+       "id": "customfield_10124",
+       "value": "* N/A.\n\n"
+      }
+     }
+    }
+   }
+  ]
+ }
+}

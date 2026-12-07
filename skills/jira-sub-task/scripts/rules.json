@@ -1,0 +1,17 @@
+{
+  "type": "Sub-task",
+  "fields": {
+    "Blockers": {
+      "shape": "bullets",
+      "allow_na": true
+    },
+    "Notes": {
+      "shape": "bullets",
+      "allow_na": true
+    }
+  },
+  "optional": [
+    "Label",
+    "Parent"
+  ]
+}
