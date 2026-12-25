@@ -49,12 +49,30 @@ Open the board, select **⋯** next to its name, then **Board settings**.
 2. Select **+**, choose **Backlog**, then **Add to navigation**.
 3. Drag the tabs into order.
 
+**Name, swimlanes and time zone:** in **Board settings**. `<board>` is `<site>/jira/software/c/projects/<KEY>/boards/<board number>`.
+
+| Setting | Page | Steps |
+|---|---|---|
+| Name | **Details**, or `<board>/settings/filter` | Replace **Board name**, then select the tick |
+| Swimlanes | **Swimlanes**, or `<board>/settings/swimlanes` | Set **Select method** to **None**. It saves as you choose |
+| Time zone | **Working Days**, or `<board>/settings/time` | Set **Region** to **System default**, and check **Timezone** says London. It saves as you choose |
+
+**Scrolling:** on the board itself.
+
+1. Clear any search or filter on the board, because saving in step 3 saves those too.
+2. Select the **View settings** icon, then set **Scrolling** to **Whole board**.
+3. If a **Save or reset view settings** icon appears, select it, then **Save board**, then **Save** on the confirmation. Without this, the change isn't saved for the space.
+
 ### When a click doesn't work
 
 - **Dragging a status does nothing:** select its card, press Space to pick it up, use the left and right arrow keys to move it one column at a time, then press Space to drop it. Columns move the same way, from the handle beside their name.
 - **Not all the columns are visible:** make the browser window wider.
 - **Renaming adds to the old name instead of replacing it:** triple-click the name so it is all selected, then type.
 - **A tab's ⋯ can't be clicked:** it only appears while the pointer is over the tab. Hover first, then click straight away.
+
+## Turn off Standups
+
+In **Space settings → Features**, or `<site>/jira/software/c/projects/<KEY>/settings/features`, switch **Standups in Jira** off. It saves straight away.
 
 ## Clear up
 
