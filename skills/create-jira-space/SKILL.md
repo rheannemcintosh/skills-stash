@@ -1,6 +1,6 @@
 ---
 name: create-jira-space
-description: Create and set up a new Jira space for an app or repository in the browser, matching the existing spaces - company-managed, on the shared schemes, with the standard board and tabs - then clear up the unused schemes Jira creates along the way. Use this skill whenever someone asks to create, add or set up a Jira space or Jira project, says "new space for X, key Y", is starting a new app or repository that needs somewhere to track work, or wants an existing space brought into line with the others. Do not use it to create work items inside a space (use the Jira work item skills) or to create the GitHub repository.
+description: Create and set up a new Jira space for an app or repository in the browser, matching the existing spaces - company-managed, on the shared schemes, with the standard board and tabs - then clear up the unused schemes Jira creates along the way. Use this skill whenever someone asks to create, add or set up a Jira space or Jira project, says "new space for X, key Y", is starting a new app or repository that needs somewhere to track work, or wants an existing space brought into line with the others. Do not use it to create work items inside a space (use the Jira work item skills) or to create the GitHub repository (use create-github-repository).
 ---
 
 # Create a Jira Space
@@ -91,7 +91,7 @@ Give the user the link to the board, and say what matched, what you deleted and 
 
 Then offer the first work items: an epic for setting up the app, with items for creating the space, creating the repository, connecting the two, filling in the repository details and writing the README. Don't create them without a yes.
 
-Once the repository exists, it needs connecting to Jira: see the end of `references/screens.md`.
+If the repository doesn't exist yet, offer to create it with the `create-github-repository` skill, which also connects it to Jira.
 
 ## Checklist before finishing
 
