@@ -75,9 +75,4 @@ Each item has **Delete** in its **⋯** menu, or as a link beside it for workflo
 
 ## Connect GitHub
 
-**Not tested yet.** Once the repository exists:
-
-1. In GitHub, select the profile picture, then **Settings → Applications**.
-2. Select **Configure** next to Jira.
-3. Under **Repository access**, add the new repository and save. This gives Jira access to it, so ask the user first.
-4. Start branch names and pull request titles with the work item's key, such as `TT-12`.
+Once the repository exists, connect it with the `create-github-repository` skill, which has the steps in its `references/github.md`.
