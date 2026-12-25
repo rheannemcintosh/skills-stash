@@ -89,7 +89,7 @@ Only delete what the user said yes to. If you see leftovers from other spaces, m
 
 Give the user the link to the board, and say what matched, what you deleted and anything you couldn't check.
 
-Then offer the first work items: an epic for setting up the app, with items for creating the space, creating the repository, connecting the two, filling in the repository details and writing the README. Don't create them without a yes.
+Then offer the setup epic and its work items, which are the same for every project, using the `set-up-project-epic` skill. Don't create them without a yes.
 
 If the repository doesn't exist yet, offer to create it with the `create-github-repository` skill, which also connects it to Jira.
 
