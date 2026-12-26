@@ -76,7 +76,7 @@ A new skill goes in `skills/<name>/SKILL.md`, with `name` matching its folder an
 
 ## Step 6: Open the pull request
 
-Commit and push, using the user's commit skill if they have one. Title the pull request `SS-NN | <work item summary>`, and lay out its description like the last few merged ones.
+Commit using the user's commit skill if they have one, then push and open the pull request with the `pull-request` skill (`skills/pull-request/SKILL.md` in this repository). The yes from Step 1 covers opening it.
 
 Give the user the link and one or two sentences on what changed. **Never merge it yourself**: a merged skill changes how every project works, so the user reviews it first.
 
