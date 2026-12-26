@@ -1,6 +1,6 @@
 ---
 name: finish-work-item
-description: Finish off a work item once its pull request is merged - check every criterion, tidy the pull request, then set the dates, assignee and Done status in Jira. Use this skill whenever someone says "merged", "merged, update Jira", "update the Jira", "that's done" or "mark it as done", says a finished work item has no dates or assignee, or asks for old work items or merged pull requests to be tidied up. Do not use it to merge a pull request, to open or write one (use pull-request), or to start work on a work item (use implement-work-item).
+description: Finish off a work item once its pull request is merged - check every criterion, tidy the pull request, then set the dates, assignee and Done status in Jira, and offer to archive the session. Use this skill whenever someone says "merged", "merged, update Jira", "update the Jira", "that's done" or "mark it as done", says a finished work item has no dates or assignee, or asks for old work items or merged pull requests to be tidied up. Do not use it to merge a pull request, to open or write one (use pull-request), or to start work on a work item (use implement-work-item).
 ---
 
 # Finish a Work Item
@@ -76,6 +76,18 @@ Mention these in a line each, and do them only if the user says yes:
 
 Keep it short: the work item with its link, its dates, and anything not ticked or not done.
 
+## Step 7: Offer to archive the session
+
+Finished sessions pile up and hide the ones that still need attention. If your tool can archive a session, offer it once the work item reads back as Done, as a short question at the end of the report.
+
+- **Wait for a yes, every time.** "Merged, update Jira" doesn't cover it. Say what archiving can remove: it may end this conversation and delete the session's worktree, including files _Git_ ignores, such as `.env` or a local database.
+- **Don't offer it** if a criterion is still open, something from Step 5 is waiting for an answer, changes are uncommitted or unpushed, something is still running, or the session has other work left.
+- **Archive, never delete.** An archived session can be reopened; a deleted one can't.
+- **Do it last,** as nothing can run after a session archives itself.
+- **If other sessions worked on it,** list them by name, and archive only the ones the user picks.
+
+If your tool can't archive sessions, leave this step out.
+
 ## Checklist before finishing
 
 - The work is in `main`, not only in a merged pull request.
@@ -83,3 +95,4 @@ Keep it short: the work item with its link, its dates, and anything not ticked o
 - The pull request has its assignee, its epic's label and no stray notes.
 - The dates come from the pull request or the user, in the user's time zone.
 - The work item was read back, and no other work item was changed.
+- Archiving was offered only when nothing was left to do, and nothing was archived without a yes or deleted.
