@@ -35,7 +35,6 @@ The unticked item needs a backup from the live site, so it can only be checked a
 
 ## Notes
 
-- Backups aren't encrypted by the app, as the container already encrypts everything in it.
 - **Coding Agent Used:** [Claude Code](https://claude.com/claude-code)
 ````
 
@@ -83,7 +82,7 @@ You can now archive a list in _Todo Tally_ once you've finished with it. It leav
 
 ## Work
 
-Double-clicking a task's tick box in _Todo Tally_ used to add two to the day's tally, because each click was counted without checking whether the task was already done. A task now counts once, however many times it's clicked.
+Double-clicking a task's tick box in _Todo Tally_ used to add two to the day's tally, because each click was counted without checking whether the task was already done. A task now counts once, however many times it's clicked. Tallies that are already too high aren't corrected.
 
 ### Expected Behaviour
 
@@ -98,7 +97,6 @@ Double-clicking a task's tick box in _Todo Tally_ used to add two to the day's t
 
 ## Notes
 
-- Tallies that are already too high aren't corrected by this change.
 - **Coding Agent Used:** [Claude Code](https://claude.com/claude-code)
 ````
 

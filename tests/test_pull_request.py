@@ -38,7 +38,8 @@ BROKEN = [
      "The unticked item needs a backup from the live site, so it can only be checked after merging.\n",
      "", ["Definition of Done: must have a sentence saying why"]),
     ("steps not numbered", re.compile(r"^\d\. ", re.M), "- ", ["Testing: must have numbered steps"]),
-    ("Notes not a list", "- Backups aren't", "Backups aren't", ["Notes: must be a bullet list"]),
+    ("Notes not a list", AGENT, "Some text.\n" + AGENT, ["Notes: must be a bullet list"]),
+    ("another note", AGENT, "- Follows on from TT-11.\n" + AGENT, ["Notes: must only name the coding agent"]),
     ("no coding agent", AGENT, "", ["Notes: must have a `- **Coding Agent Used:** ` bullet"]),
     ("generated footer", AGENT, AGENT + "\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
      ["Notes: must be a bullet list", "Credit: leave this line out"]),
@@ -92,6 +93,26 @@ class PullRequest(unittest.TestCase):
         title, body = EXAMPLES["Coding Task"]
         added = "\n\n[TT-12]: https://example.atlassian.net/browse/TT-12?atlOrigin=abc"
         self.assertEqual(problems(title, body + added), [])
+
+    def test_a_note_the_user_asked_for_is_allowed(self):
+        title, body = EXAMPLES["Coding Task"]
+        noted = body.replace(AGENT, "- Follows on from TT-11.\n" + AGENT)
+        self.assertEqual(problems(title, noted, "--extra-notes"), [])
+
+    def test_assignee_and_epic_label(self):
+        title, body = EXAMPLES["Coding Task"]
+
+        def found(assignees, labels, *args):
+            data = {"title": title, "body": body, "assignees": assignees, "labels": labels}
+            result = run(json.dumps(data), "--json", *args)
+            return [p["part"] for p in json.loads(result.stdout)]
+
+        me, epic, other = [{"login": "me"}], [{"name": "TT-1 | Base App"}], [{"name": "bug"}]
+        self.assertEqual(found(me, epic), [])
+        self.assertEqual(found([], epic), ["Assignee"])
+        self.assertEqual(found(me, []), ["Label"])
+        self.assertEqual(found(me, other), ["Label"])
+        self.assertEqual(found(me, [], "--no-epic"), [])
 
     def test_windows_line_endings(self):
         title, body = EXAMPLES["User Story"]
