@@ -110,7 +110,7 @@ Give the user the link to the repository and the path to the clone. Say what mat
 
 Then list what is left, and offer to do it:
 
-- **README:** the blank and template ones are placeholders. Use a README skill if there is one.
+- **README:** the blank and template ones are placeholders. Use the `github-readme` skill if it is installed.
 - **First deploy**, for `laravel-launchpad` apps: `./deploy/bootstrap.sh`, which sets the app's name, tagline and icon, then creates everything in Azure. It costs money and needs the user's sign-ins, so never run it as part of this skill.
 - **Dependabot check:** a Task to check that the next Dependabot pull request creates its work item, if Step 6 applied.
 - **Jira work items:** if the space has items for creating the repository, editing its details or connecting it to Jira, offer to move them to Done.
