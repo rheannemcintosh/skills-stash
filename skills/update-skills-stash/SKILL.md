@@ -88,7 +88,8 @@ When the user says it is merged, or you see that it is:
 2. Run `python3 <repository>/tools/install_skills.py`. It updates the main checkout, links new skills and removes links to deleted ones.
 3. If it stops or lists a name it couldn't link, tell the user what it said. Don't force it by switching branches, discarding work or replacing folders.
 4. Remove the worktree you made with `git -C <repository> worktree remove <path>`. If git refuses, leave it and say so.
-5. Say what is now installed. A session that is already open may need restarting to see a new skill.
+5. Finish the work item with the `finish-work-item` skill.
+6. Say what is now installed. A session that is already open may need restarting to see a new skill.
 
 ## Checklist before finishing
 
