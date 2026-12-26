@@ -23,9 +23,15 @@ A yes covers the work item, the branch and the pull request. It never covers mer
 
 ## Step 2: Find where it belongs
 
-Find the repository by following the installed link to this skill: its real path is `<repository>/skills/update-skills-stash`. If it isn't a link, ask where the repository is. From here on, `<repository>` is that path.
+Find a clone of `rheannemcintosh/skills-stash` on this computer. The installed skills are only a copy, so they don't lead back to it. A folder is the right one if `git -C <folder> remote get-url origin` ends in `rheannemcintosh/skills-stash`, with or without `.git`. Look in this order:
 
-Run `python3 <repository>/tools/install_skills.py` first, so you compare against the latest skills. It also catches up on anything merged since last time. If it stops, tell the user why and carry on: the change starts from `origin/main` either way.
+1. The current project.
+2. The folders next to the current project's main checkout, as repositories are usually kept side by side. If you are in a worktree, the first line of `git worktree list` gives the main checkout.
+3. If it is in neither, ask the user where it is, or whether to clone it and where.
+
+From here on, `<repository>` is the clone's main checkout.
+
+Run `git -C <repository> fetch origin`, then compare against the skills on `origin/main`, such as with `git -C <repository> show origin/main:skills/jira-task/SKILL.md`. The installed copy and the clone's own files may both be behind.
 
 Then choose one:
 
@@ -49,12 +55,11 @@ That skill asks you to show the draft and wait. The yes from Step 1 already cove
 
 ## Step 4: Make the change
 
-**Never edit a skill through its installed link**, such as `~/.claude/skills/jira-task`. The link leads to the main checkout, so the edit would go live everywhere with no review and stop later updates from installing.
+**Never edit the installed copy of a skill**, such as one under `~/.claude/plugins`. The edit would skip review, and the next update would replace it. Leave the clone's main checkout alone too, as the user may have work in it.
 
 1. **Make a worktree** from the latest `main`, with the branch named after the bare work item key:
 
    ```
-   git -C <repository> fetch origin
    git -C <repository> worktree add -b SS-NN <repository>/.claude/worktrees/SS-NN origin/main
    ```
 
@@ -85,16 +90,23 @@ Give the user the link and one or two sentences on what changed. **Never merge i
 When the user says it is merged, or you see that it is:
 
 1. Check that it really is merged into `main`.
-2. Run `python3 <repository>/tools/install_skills.py`. It updates the main checkout, links new skills and removes links to deleted ones.
-3. If it stops or lists a name it couldn't link, tell the user what it said. Don't force it by switching branches, discarding work or replacing folders.
+2. Update the installed plugin:
+
+   ```
+   claude plugin marketplace update skills-stash
+   claude plugin update stash@skills-stash
+   ```
+
+   Automatic updates would get there in time, but this makes sure of it now. If the skills were installed another way, or for another agent, update them that way instead.
+3. If either command fails, tell the user what it said. Don't force it by removing and reinstalling the plugin.
 4. Remove the worktree you made with `git -C <repository> worktree remove <path>`. If git refuses, leave it and say so.
-5. Say what is now installed. A session that is already open may need restarting to see a new skill.
+5. Say what is now installed. New sessions have it. In one that is already open, the user can type `/reload-plugins`.
 6. Finish the work item with the `finish-work-item` skill. Leave this until last, as it can end with archiving the session.
 
 ## Checklist before finishing
 
 - The user said yes before anything was changed, and their other work wasn't held up.
-- The change is on its own branch in a worktree, and the main checkout wasn't edited.
+- The change is on its own branch in a worktree, and neither the main checkout nor the installed copy was edited.
 - The rule was changed everywhere it appears, with nothing left contradicting it.
 - Nothing private from another project is in the change, work item, commits or pull request.
 - The tests pass, and the work item is assigned to the user.

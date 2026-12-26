@@ -10,7 +10,7 @@ FRONTMATTER = re.compile(r"\A---\nname: ([^\n]+)\ndescription: ([^\n]+)\n---\n")
 
 class Skills(unittest.TestCase):
     def test_every_skill_is_directly_inside_the_skills_folder(self):
-        """Agents and tools/install_skills.py don't look any deeper."""
+        """Agents don't look any deeper."""
         nested = [str(p.relative_to(SKILLS)) for p in SKILLS.rglob("SKILL.md")
                   if p.parent.parent != SKILLS]
         self.assertEqual(nested, [])
