@@ -46,7 +46,8 @@ If the space already has work items, Jira may ask how to move them to the new wo
 ## Step 4: Set up the board
 
 - **Name:** `<KEY> board`, with a small "b", such as `TT board`.
-- **Sub-filter:** `worktype != Epic`.
+- **Sub-filter:** `worktype != Epic`. This keeps epics out of the columns.
+- **Board filter:** `project = <KEY> ORDER BY Rank ASC`. It must let every work type through, because the Timeline only lists epics that the board filter includes. Leave epics out with the sub-filter, never here. Set the sub-filter first, so epics don't show up as cards in between.
 - **Columns**, in this order:
 
   | Column | Status |
@@ -75,6 +76,8 @@ Read the settings back rather than trusting that each click worked:
 
 - The space's **Summary** page lists all four schemes from Step 3.
 - The board's columns, their order, their statuses and the sub-filter match Step 4. Use a connector's board configuration if you have one, otherwise reload the board settings.
+- The board filter matches Step 4. A board configuration may only give the filter's number, so read the query itself in the board settings.
+- If the space has epics, the **Timeline** tab lists them all and the board's columns show none.
 - The tabs are right after reloading the board.
 - The board's name, swimlanes, time zone and scrolling match Step 4, and Standups is still off after reloading. The connector doesn't show the last four, so check them in the browser.
 
@@ -106,7 +109,7 @@ If the repository doesn't exist yet, offer to create it with the `create-github-
 
 - The space is company-managed, with the right name and key.
 - Summary lists all four shared schemes, and none were edited.
-- The board's name, columns, sub-filter, tabs, swimlanes, time zone and scrolling match Step 4.
+- The board's name, columns, board filter, sub-filter, tabs, swimlanes, time zone and scrolling match Step 4.
 - Standups is off.
 - Everything deleted was named after the new key, unused, and agreed by the user.
 - Nobody was invited, and no work items were created without a yes.

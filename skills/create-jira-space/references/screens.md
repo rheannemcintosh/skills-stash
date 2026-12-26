@@ -33,6 +33,13 @@ Open the board, select **⋯** next to its name, then **Board settings**.
 
 **Sub-filter:** in **Details**, replace the **Sub-filter query**, then select the tick.
 
+**Board filter:** in **Details**, under **Board filter**. **Filter query** shows what it is now. If it differs from the one in Step 4 only by quotes around the key, leave it. Otherwise:
+
+1. Select **Edit filter query**, which opens the filter's own page.
+2. Select **JQL**, replace the whole query, then select the search icon. Any epics should now be in the results.
+3. Select **Save filter**, then **Save changes**. Don't choose **Save as a copy**, because the board would keep using the old one.
+4. Reload **Details** and check **Filter query** has changed.
+
 **Columns:** in **Columns and statuses**, under **Map statuses to columns**. A new board has Backlog, Selected for development, In Progress and Done. Changes save as you make them.
 
 1. Move the **Idea** status into **Kanban backlog**.
@@ -67,6 +74,7 @@ Open the board, select **⋯** next to its name, then **Board settings**.
 
 - **Dragging a status does nothing:** select its card, press Space to pick it up, use the left and right arrow keys to move it one column at a time, then press Space to drop it. Columns move the same way, from the handle beside their name.
 - **Not all the columns are visible:** make the browser window wider.
+- **The sub-filter doesn't take what you type:** the first click only opens the editor. Click inside it again, select everything, then type.
 - **Renaming adds to the old name instead of replacing it:** triple-click the name so it is all selected, then type.
 - **A tab's ⋯ can't be clicked:** it only appears while the pointer is over the tab. Hover first, then click straight away.
 
