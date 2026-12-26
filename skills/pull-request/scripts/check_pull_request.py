@@ -3,13 +3,16 @@
 
 Usage:
     python3 scripts/check_pull_request.py DRAFT --title TITLE [--type TYPE] [--json]
-    gh pr view NUMBER --json title,body | python3 scripts/check_pull_request.py - [--type TYPE]
+    gh pr view NUMBER --json title,body,assignees,labels | \
+        python3 scripts/check_pull_request.py - [--type TYPE]
 
 DRAFT is either the description as markdown, with its title in --title, or the
 JSON `gh pr view --json title,body` prints. Use `-` to read standard input.
+When the JSON has assignees and labels, those are checked too.
 
 --type is the work item's type, and checks the checklist has the heading that
-type uses.
+type uses. --extra-notes allows notes the user asked for, and --no-epic allows
+a pull request whose work item has no epic.
 
 Exit status: 0 when it passes, 1 when it has problems, 2 when the input can't
 be read.
@@ -33,6 +36,7 @@ CHECKLISTS = {
 SECTIONS = ["Work", "Testing", "Notes"]
 
 TITLE = re.compile(r"([A-Z][A-Z0-9_]*-\d+) \| (\S.*)")
+EPIC_LABEL = re.compile(r"[A-Z][A-Z0-9_]*-\d+ \| \S.*")
 HEADING = re.compile(r"# \[([^\]]+)\]\((https://[^)\s]+)\) \| (.+)")
 FENCE = re.compile(r"\s*(`{3,}|~{3,})")
 ITEM = re.compile(r"- \[(.)\] \S")
@@ -145,16 +149,30 @@ def check_work(lines, kind):
     return problems
 
 
-def check_notes(lines):
+def check_notes(lines, extra=False):
     problems = []
     if any(not BULLET.match(line) and not line.startswith(" ") for line in filled(lines)):
         problems.append("must be a bullet list")
     if not any(AGENT.match(line) for line in lines):
         problems.append("must have a `- **Coding Agent Used:** ` bullet")
+    if not extra:
+        problems += [f"must only name the coding agent, so move or remove: {line[:60]}"
+                     for line in lines if BULLET.match(line) and not AGENT.match(line)]
     return problems
 
 
-def check(title, body, kind=None):
+def check_details(data, no_epic=False):
+    """Check the assignee and labels, when the JSON has them."""
+    problems = []
+    if "assignees" in data and not data["assignees"]:
+        problems.append(("Assignee", "must be assigned to someone"))
+    if "labels" in data and not no_epic:
+        if not any(EPIC_LABEL.fullmatch(label["name"]) for label in data["labels"]):
+            problems.append(("Label", "must have its epic's label, `<EPIC KEY> | <epic summary>`"))
+    return problems
+
+
+def check(title, body, kind=None, extra_notes=False):
     """Every problem found, as (part, message)."""
     lines = without_code_blocks(body)
     before, sections = split(lines, "##")
@@ -173,7 +191,7 @@ def check(title, body, kind=None):
         elif name == "Testing" and not any(re.match(r"\d+\. \S", line) for line in content):
             problems.append(("Testing", "must have numbered steps"))
         elif name == "Notes":
-            problems += [("Notes", problem) for problem in check_notes(content)]
+            problems += [("Notes", problem) for problem in check_notes(content, extra_notes)]
 
     for line in lines:
         if CREDIT.match(line):
@@ -187,10 +205,10 @@ def read(path, title):
         data = json.loads(text)
         if not isinstance(data.get("title"), str) or not isinstance(data.get("body"), str):
             raise ValueError("the JSON must have a title and a body")
-        return title or data["title"], data["body"]
+        return title or data["title"], data["body"], data
     if not title:
         raise ValueError("pass the title with --title")
-    return title, text
+    return title, text, {}
 
 
 def main():
@@ -198,15 +216,18 @@ def main():
     parser.add_argument("draft", help="the description, or JSON from `gh pr view`; `-` for stdin")
     parser.add_argument("--title", help="the pull request's title")
     parser.add_argument("--type", choices=CHECKLISTS, help="the work item's type")
+    parser.add_argument("--extra-notes", action="store_true", help="allow notes the user asked for")
+    parser.add_argument("--no-epic", action="store_true", help="the work item has no epic")
     parser.add_argument("--json", action="store_true", help="print the problems as JSON")
     args = parser.parse_args()
     try:
-        title, body = read(args.draft, args.title)
+        title, body, data = read(args.draft, args.title)
     except (OSError, ValueError) as error:
         print(f"Can't read the pull request: {error}", file=sys.stderr)
         return 2
 
-    problems = check(title, body, args.type)
+    problems = check(title, body, args.type, args.extra_notes)
+    problems += check_details(data, args.no_epic)
     if args.json:
         print(json.dumps([{"part": part, "message": message} for part, message in problems]))
     elif problems:
