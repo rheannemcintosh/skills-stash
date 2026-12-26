@@ -77,59 +77,57 @@ Each skill links to its folder, where `SKILL.md` holds the full instructions. Th
 
 ## Getting Started
 
-The skills are linked into [Claude Code](https://code.claude.com/docs/en/overview)'s personal skills folder, which makes them available in every project on your computer.
+This repository is also a [Claude Code](https://code.claude.com/docs/en/overview) plugin marketplace. It holds one plugin, `stash`, which makes every skill available in all your projects.
 
 ### Prerequisites
 
 - [Git](https://git-scm.com/)
 - [Python 3](https://www.python.org/), with no extra packages
-- Claude Code
+- Claude Code, with its `claude` command available in a terminal
 
 Many of the skills also need the [GitHub CLI](https://cli.github.com/), signed in to your account, or a connection from Claude to Jira.
 
 ### Add the Skills to Claude Code
 
-1. Clone the repository somewhere it can stay, as the installed skills link back to it:
+1. Add the marketplace:
 
     ```bash
-    git clone https://github.com/rheannemcintosh/skills-stash.git
+    claude plugin marketplace add rheannemcintosh/skills-stash
     ```
 
-2. Go into the folder:
+2. Install the plugin:
 
     ```bash
-    cd skills-stash
+    claude plugin install stash@skills-stash
     ```
 
-3. Link every skill into `~/.claude/skills`:
+3. Turn on automatic updates, which are off to begin with. Start `claude` in a terminal, type `/plugin`, open **Marketplaces**, choose `skills-stash` and turn on auto-update.
 
-    ```bash
-    python3 tools/install_skills.py
-    ```
-
-    If you already have a skill with the same name, yours is left alone and the script lists it as not linked.
-
-To add only one skill, link its folder yourself instead of running the script:
-
-```bash
-mkdir -p ~/.claude/skills && ln -s "$PWD/skills/commit-format" ~/.claude/skills/commit-format
-```
+4. Start a new session, so that Claude Code loads the skills.
 
 ### Use a Skill
 
-Ask for what you want in your own words, such as "write a bug for the broken sign-in page", and Claude picks the skill that fits. To choose one yourself, type `/` and its name, such as `/jira-bug`.
+Ask for what you want in your own words, such as "write a bug for the broken sign-in page", and Claude picks the skill that fits. To choose one yourself, type `/stash:` and its name, such as `/stash:jira-bug`.
 
 ### Get the Latest Skills
 
-Run the install script again. It updates `main`, links new skills and removes links to deleted ones. It stops without changing anything if the clone has uncommitted work or isn't on `main`.
+With automatic updates on, Claude Code checks for changes to `main` in the background. New sessions use what it finds, and `/reload-plugins` loads it into one that is already open.
+
+To update straight away, refresh the marketplace:
 
 ```bash
-python3 tools/install_skills.py
+claude plugin marketplace update skills-stash
+```
+
+Then update the plugin:
+
+```bash
+claude plugin update stash@skills-stash
 ```
 
 ### Run the Tests
 
-The tests check that every skill can be found and installed, and that the format checks some skills carry still work. [GitHub Actions](https://github.com/features/actions) runs them on every pull request.
+The tests check that every skill can be found, that the plugin files are right, and that the format checks some skills carry still work. [GitHub Actions](https://github.com/features/actions) runs them on every pull request. To run them yourself, clone the repository and run this from its folder:
 
 ```bash
 python3 -m unittest discover -s tests

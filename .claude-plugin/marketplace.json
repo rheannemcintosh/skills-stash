@@ -1,0 +1,12 @@
+{
+  "name": "skills-stash",
+  "description": "The Skills Stash, a personal collection of skills for AI agents.",
+  "owner": { "name": "Rheanne McIntosh" },
+  "plugins": [
+    {
+      "name": "stash",
+      "source": "./",
+      "description": "Rheanne McIntosh's personal skills for Jira work items, GitHub and taking work from start to finish."
+    }
+  ]
+}
