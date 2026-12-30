@@ -18,7 +18,6 @@ EVERY_PROJECT = [
     ("Task", "Edit the Repository Details"),
     ("Coding Task", "Write the Todo Tally README"),
     ("Task", "Add the Jira Sign-In as Dependabot Secrets"),
-    ("Task", "Check the Dependabot Jira Workflow on the Next Dependabot Pull Request"),
 ]
 OTHER = [
     ("Epic", "Set Up the Base Todo Tally Application"),
@@ -29,7 +28,6 @@ WEB_APP = [
     ("Epic", "Set Up and Deploy Base Todo Tally Application"),
     ("Task", "Create the GitHub Repository From the Laravel Launchpad Template"),
     ("Task", "Deploy the Application"),
-    ("Coding Task", "Point the Dependabot Jira Workflow at the Todo Tally Space"),
 ]
 
 
@@ -98,6 +96,15 @@ class SetUpProjectEpic(unittest.TestCase):
         draft = run(*DETAILS, "--other").stdout
         for word in ("Laravel", "Azure", "`LL`"):
             self.assertNotIn(word, draft)
+
+    def test_the_sign_in_waits_for_the_workflow_to_name_the_right_space(self):
+        """Adding it sooner would file updates in the template's space."""
+        for kind, blocker in (("--web-app", "Waits for the application to be deployed"),
+                              ("--other", "Waits for the `dependabot-jira` workflow to be merged")):
+            with self.subTest(kind=kind):
+                n = [i["summary"] for i in self.payloads(kind)].index(
+                    "Add the Jira Sign-In as Dependabot Secrets") + 1
+                self.assertIn(blocker, run(*DETAILS, kind, "--item", str(n)).stdout)
 
     def test_repository_name(self):
         self.assertIn("`todo-tally`", run(*DETAILS, "--other").stdout)

@@ -103,6 +103,8 @@ If Jira isn't in the list, the app isn't installed on this account. Tell the use
 
 ### Point the workflow at the space
 
+`./deploy/bootstrap.sh` does this for a `laravel-launchpad` app when it is first deployed. Do it by hand only if the app won't be deployed soon, or wasn't made from the template.
+
 In `.github/workflows/dependabot-jira.yml`:
 
 1. Set `JIRA_PROJECT` to `<KEY>`. The template has `LL`.

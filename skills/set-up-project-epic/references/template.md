@@ -45,7 +45,6 @@ The setup epic and its work items, in the order they are created. `scripts/rende
 [other] * The repository has a description and topics, and its `README` describes _{{NAME}}_.
 [web-app] * The app is live on _Azure_ with its own name, tagline and icon, behind _Microsoft_ sign-in.
 [web-app] * Merging a pull request to `main` deploys it to the live site.
-* A new _Dependabot_ pull request creates one Dependency Update in the `{{KEY}}` space with no manual steps.
 
 **Blockers:**
 * N/A.
@@ -142,7 +141,7 @@ The setup epic and its work items, in the order they are created. `scripts/rende
 * N/A.
 
 **Notes:**
-* Only branches, commits and pull requests made after the connection are expected to link, so do this soon after the repository is created.
+* N/A.
 
 ## Task: Repository details
 
@@ -154,8 +153,8 @@ The setup epic and its work items, in the order they are created. `scripts/rende
 [other] **Why:** A new repository has no description or topics, so anyone landing on it can't tell what _{{NAME}}_ is, and it can't be found by topic. Tidying the home page sections removes empty panels the project doesn't use.
 
 **Definition of Done:**
-[web-app] * The repository has a description of no more than 350 characters saying what the app does and what it's built with.
-[web-app] * The repository has topics covering the app's purpose and its tech stack.
+[web-app] * The repository has a description of no more than 350 characters saying what the app does.
+[web-app] * The repository has topics covering its tech stack.
 [web-app] * Under Include in the home page, Releases is unchecked, Deployments stays unchecked and Packages stays checked.
 [other] * The repository has a description of no more than 350 characters saying what the project is.
 [other] * The repository has topics covering the project's purpose and the tools it works with.
@@ -242,7 +241,6 @@ The setup epic and its work items, in the order they are created. `scripts/rende
 * The app is reachable at its _Azure_ address and shows the _{{NAME}}_ name, tagline and icon.
 * Visitors must sign in with a _Microsoft_ account before reaching the app, and an account has been registered on the app's register page.
 * The `ci` status check is required on `main`.
-* Merging a pull request to `main` runs the deploy workflow and the change appears on the live site.
 
 **Technical Decisions:**
 * Run `./deploy/bootstrap.sh` to brand and provision everything in one step, since it is safe to re-run if a step fails.
@@ -256,29 +254,6 @@ The setup epic and its work items, in the order they are created. `scripts/rende
 
 **Notes:**
 * N/A.
-
-## [web-app] Coding Task: Dependabot workflow
-
-**Summary:** Point the Dependabot Jira Workflow at the {{NAME}} Space
-
-**Description:** Change the `dependabot-jira` workflow so it files _{{NAME}}_'s _Dependabot_ updates in the `{{KEY}}` space rather than _Laravel Launchpad_'s `LL` space, which it names in the template.
-
-**Why:** _{{NAME}}_ is started from the _Laravel Launchpad_ template, and the workflow keeps the template's _Jira_ space. Once the _Jira_ sign-in is added, every dependency update for _{{NAME}}_ would be filed in _Laravel Launchpad_'s space, mixing the two apps' upkeep.
-
-**Definition of Done:**
-* `JIRA_PROJECT` in `.github/workflows/dependabot-jira.yml` is `{{KEY}}`, merged to `main`.
-* The link to the new work item in the run's summary opens it on `rheanne-mcintosh.atlassian.net`.
-
-**Technical Decisions:**
-* Change only what this app needs, so the workflow stays easy to compare with the template's.
-* Keep `JIRA_UPDATES_FIELD` as `customfield_10156`, because the Updates field is shared across the site.
-* Set `JIRA_SITE_URL` in the workflow for the summary link, because with a scoped token `JIRA_BASE_URL` is the `api.atlassian.com` gateway, which can't open work items in a browser.
-
-**Blockers:**
-* N/A.
-
-**Notes:**
-* If the template's setup script has already set the space key, this only needs checking.
 
 ## [other] Coding Task: Add Dependabot
 
@@ -316,7 +291,6 @@ The setup epic and its work items, in the order they are created. `scripts/rende
 
 **Definition of Done:**
 * `JIRA_BASE_URL`, `JIRA_EMAIL` and `JIRA_API_TOKEN` are set under Settings, Secrets and variables, Dependabot on the `{{REPO}}` repository.
-* The next `dependabot-jira` run doesn't show the notice that the _Jira_ sign-in is not set up.
 
 **Technical Decisions:**
 * Store them as Dependabot secrets, not Actions secrets, because workflows that _Dependabot_ starts can only read Dependabot secrets.
@@ -325,36 +299,8 @@ The setup epic and its work items, in the order they are created. `scripts/rende
 * Share the one token across every repository, set in each one, since personal _GitHub_ accounts can't share Dependabot secrets between repositories.
 
 **Blockers:**
-[web-app] * Waits for the `dependabot-jira` workflow to point at `{{KEY}}`, so updates are never filed in the `LL` space.
+[web-app] * Waits for the application to be deployed, because `./deploy/bootstrap.sh` points the `dependabot-jira` workflow at `{{KEY}}`. Before that, updates would be filed in the `LL` space.
 [other] * Waits for the `dependabot-jira` workflow to be merged.
-
-**Notes:**
-* N/A.
-
-## Task: Dependabot check
-
-**Summary:** Check the Dependabot Jira Workflow on the Next Dependabot Pull Request
-
-**Description:** Check that the `dependabot-jira` workflow files the next pull request _Dependabot_ opens for _{{NAME}}_ in the `{{KEY}}` space.
-
-**Why:** The workflow finishes green even when something it needs is missing, so the first real run is the only way to be sure it files the work item in the right space and links the pull request correctly.
-
-**Definition of Done:**
-* The next _Dependabot_ pull request's `dependabot-jira` run finishes green, with no notice that the _Jira_ sign-in isn't set up or that there's no epic.
-* A Dependency Update is created in `{{KEY}}` under that year's `Dependabot Updates for YYYY` epic, with a summary naming the ecosystem and the date the pull request was opened.
-* Its Updates field lists every package in the pull request, with its name, old version and new version all formatted as code.
-* It has a label for each of the pull request's language labels, prefixed with `dependabot_`.
-* The run's summary links to the new work item, and the link opens it on `rheanne-mcintosh.atlassian.net`.
-* The pull request is renamed to start with the work item's key, has the epic's label, and shows on the work item's development panel.
-* Rebasing the pull request with `@dependabot rebase` doesn't create a second work item.
-
-**Technical Decisions:**
-* Compare the new work item with one of _Calendar Cockpit_'s Dependency Updates, so every project's are laid out the same way.
-* If anything is wrong, raise a Coding Task to fix the workflow rather than fixing the work item by hand.
-
-**Blockers:**
-* Waits for the workflow to be merged with `{{KEY}}` as its space, the _Jira_ sign-in to be added, and _Dependabot_'s next weekly pull request.
-* Waits for that year's `Dependabot Updates for YYYY` epic to exist in the `{{KEY}}` space.
 
 **Notes:**
 * N/A.
