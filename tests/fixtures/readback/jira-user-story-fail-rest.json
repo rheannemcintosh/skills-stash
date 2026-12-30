@@ -321,6 +321,7 @@
  },
  "_expect": [
   "Acceptance Criteria: turn on Jira's number column",
-  "Acceptance Criteria: row 1: the criterion must be one paragraph"
+  "Acceptance Criteria: row 1: the criterion must have **GIVEN**, **WHEN** and **THEN**",
+  "Acceptance Criteria: row 1: the notes cell must be a bullet **NOTE:**"
  ]
 }

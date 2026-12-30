@@ -1,0 +1,65 @@
+{
+ "_expect": [
+  "Acceptance Criteria: row 1: the criterion must have **GIVEN**, **WHEN** and **THEN**",
+  "Acceptance Criteria: row 1: the notes cell must be a bullet **NOTE:**"
+ ],
+ "_unsure": [
+  "Acceptance Criteria: markdown hides"
+ ],
+ "data": {
+  "key": "TT-12",
+  "fields": {
+   "summary": "Archive a Finished List",
+   "description": "The user can archive a finished list in _Todo Tally_, so it no longer shows on the home page.",
+   "issuetype": {
+    "id": "10102",
+    "name": "User Story"
+   },
+   "labels": [],
+   "parent": {
+    "key": "TT-1",
+    "fields": {
+     "summary": "Manage Lists"
+    }
+   },
+   "customFields": {
+    "Why": {
+     "id": "customfield_10111",
+     "value": "Finished lists clutter the home page, and deleting one loses its history. Archiving keeps the page clear without losing anything."
+    },
+    "User Stories": {
+     "id": "customfield_10120",
+     "value": "* **As a** user with finished lists,  \n  **I want to** archive them,  \n  **So that** I only see the lists I'm using.\n* **As a** user who changes my mind,  \n  **I want** archived lists kept,  \n  **So that** I can bring one back.\n\n"
+    },
+    "Acceptance Criteria": {
+     "id": "customfield_10121",
+     "value": "| **Acceptance Criteria** | **Notes / Mockups** |\n| --- | --- |\n| **GIVEN** I have a list **THEN** it no longer shows on the home page. | The button sits with Edit and Delete. |\n"
+    },
+    "Blockers": {
+     "id": "customfield_10123",
+     "value": "* [TT-9](https://example.atlassian.net/browse/TT-9) needs to be merged first.\n\n"
+    },
+    "Notes": {
+     "id": "customfield_10124",
+     "value": "* N/A.\n\n"
+    },
+    "Status pages": {
+     "id": "customfield_10107",
+     "value": []
+    },
+    "Actual Start Date": {
+     "id": "customfield_10157"
+    },
+    "Definition of Done": {
+     "id": "customfield_10112"
+    },
+    "Technical Decisions": {
+     "id": "customfield_10113"
+    },
+    "Goal": {
+     "id": "customfield_10114"
+    }
+   }
+  }
+ }
+}
