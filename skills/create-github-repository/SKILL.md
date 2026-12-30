@@ -39,7 +39,7 @@ Draft these, then show them all to the user in one go and wait for a clear yes:
 - **Visibility:** public unless the user says otherwise. Say that anyone can see a public repository. On a free GitHub plan, a private one can't protect `main`.
 - **Description:** 350 characters or fewer, saying what the app does for its user. Follow the product vision if there is one. For example: _"Skills Stash lets you write down how you like repeated work done once, as reusable AI skills, so it comes out the same way every time."_
 - **Website:** the live address, or none yet.
-- **Topics:** up to 20, covering what it's for and what it's built with. Use lowercase letters, numbers and hyphens. Only list tools it really uses.
+- **Topics:** up to 20, covering what it's built with and, for anything that isn't a web app, what it's for. Use lowercase letters, numbers and hyphens. Only list tools it really uses.
 - **Local folder:** `~/GitHub Repositories/<name>`.
 
 Don't add a license unless the user asks for one.
@@ -76,7 +76,7 @@ Only for repositories with a `.github/workflows/dependabot-jira.yml` file, which
 
 Do these **in this order**. Adding the secrets first would file this app's updates in the template's Jira space.
 
-1. **Point the workflow at the new space:** set `JIRA_PROJECT` and `JIRA_SITE_URL`, and merge the change to `main` through a pull request. Ask before merging.
+1. **Point the workflow at the new space.** For a `laravel-launchpad` app that is about to be deployed, leave this to `./deploy/bootstrap.sh`, which asks for the space's key and sets it. Steps 2 and 3 can then wait for the deploy. Otherwise, set `JIRA_PROJECT` and `JIRA_SITE_URL` yourself, and merge the change to `main` through a pull request. Ask before merging.
 2. **Check the space** has the Dependency Update work type, and a `Dependabot Updates for YYYY` epic for this year. Offer to create the epic if it's missing. It needs a new one every year.
 3. **Ask the user to add the three secrets.** Never ask for the API token in chat, and never type or read it yourself.
 
@@ -99,7 +99,7 @@ Read everything back rather than trusting that each step worked:
 - The home page shows only the right sections.
 - The local clone is on `main`, up to date, with nothing uncommitted.
 - The Jira app's repository list includes the new repository.
-- Where Step 6 applies: the workflow on `main` names the right space, and all three secrets are listed.
+- Where Step 6 applies: the workflow on `main` names the right space, and all three secrets are listed. If it was left for the first deploy, say so instead.
 - Where Step 7 applies: `main` requires the check.
 
 Fix anything that differs, then check again.
@@ -112,7 +112,7 @@ Then list what is left, and offer to do it:
 
 - **README:** the blank and template ones are placeholders. Use the `github-readme` skill if it is installed.
 - **First deploy**, for `laravel-launchpad` apps: `./deploy/bootstrap.sh`, which sets the app's name, tagline and icon, then creates everything in Azure. It costs money and needs the user's sign-ins, so never run it as part of this skill.
-- **Dependabot check:** a Task to check that the next Dependabot pull request creates its work item, if Step 6 applied.
+- **Dependabot work items,** if Step 6 was left for the first deploy: the epic and the three secrets, once the deploy has set the space.
 - **Jira work items:** if the space has items for creating the repository, editing its details or connecting it to Jira, offer to move them to Done.
 
 ## Checklist before finishing

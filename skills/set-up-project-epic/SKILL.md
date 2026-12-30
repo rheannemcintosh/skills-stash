@@ -16,10 +16,8 @@ Every new project starts with the **same epic and the same work items**. The wor
 | Edit the repository details | Task | Every project |
 | Write the README | Coding Task | Every project |
 | Deploy the application | Task | Web applications |
-| Point the Dependabot workflow at the space | Coding Task | Web applications, where the template already has it |
 | Add Dependabot and its Jira workflow | Coding Task | Everything else |
 | Add the Jira sign-in as Dependabot secrets | Task | Every project |
-| Check the Dependabot workflow | Task | Every project |
 
 ## Step 1: Get the details
 
