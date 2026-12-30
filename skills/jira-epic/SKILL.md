@@ -104,8 +104,8 @@ A bullet list of anything useful that fits nowhere else, such as the list of CVE
 
 ### Dates and the rest
 
-- **Start date** and **Due date** are the planned dates. Set them only when the user gives them.
-- **Actual Start Date** and **Actual End Date** are filled in when the work happens, not when the Epic is created.
+- **Start date** and **Due date** are the planned dates until the Epic is finished. Set them only when the user gives them. The `finish-work-item` skill fills in any that are empty at the end, from the Epic's work items.
+- **Actual Start Date** and **Actual End Date** are left empty on an Epic, even when it is finished.
 - Leave the Epic's **colour** to _Jira_, unless the user asks for one.
 - An Epic has **no Why, Definition of Done or Technical Decisions**. Leave those fields empty.
 - Never change the Epic's **status**. The owner moves it themselves.

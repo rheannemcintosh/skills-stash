@@ -40,7 +40,7 @@ gh pr list --head "$(git branch --show-current)" --state all --json number,title
 
 - **An open pull request** for the branch: update it (Step 7). Never open a second one.
 - **A merged or closed one:** new work needs a new branch from `main`. Say so rather than reusing the old one.
-- **Opened by _Dependabot_:** stop. Its workflow already names and labels it.
+- **Opened by _Dependabot_:** stop. Its workflow already names and labels it, and the `finish-work-item` skill assigns it to the user once it is merged. Until then, a missing assignee isn't a mistake.
 - **Uncommitted changes:** ask whether they belong in the pull request, unless the user has already said. Commit them with the user's commit skill if they have one.
 - **The branch isn't named after its work item,** and has no pull request yet: put that right first, with the `name-branch` skill if it is installed.
 
