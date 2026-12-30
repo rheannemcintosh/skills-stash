@@ -1,0 +1,58 @@
+{
+ "data": {
+  "key": "TT-12",
+  "fields": {
+   "summary": "Archive a Finished List",
+   "description": "<p>The user can archive a finished list in <em>Todo Tally</em>, so it no longer shows on the home page.</p>",
+   "issuetype": {
+    "id": "10102",
+    "name": "User Story"
+   },
+   "labels": [],
+   "parent": {
+    "key": "TT-1",
+    "fields": {
+     "summary": "Manage Lists"
+    }
+   },
+   "customFields": {
+    "Why": {
+     "id": "customfield_10111",
+     "value": "<p>Finished lists clutter the home page, and deleting one loses its history. Archiving keeps the page clear without losing anything.</p>"
+    },
+    "User Stories": {
+     "id": "customfield_10120",
+     "value": "<ul><li><p><strong>As a</strong> user with finished lists,<br><strong>I want to</strong> archive them,<br><strong>So that</strong> I only see the lists I&#039;m using.</p></li><li><p><strong>As a</strong> user who changes my mind,<br><strong>I want</strong> archived lists kept,<br><strong>So that</strong> I can bring one back.</p></li></ul>"
+    },
+    "Acceptance Criteria": {
+     "id": "customfield_10121",
+     "value": "<table data-local-id=\"96bd9e72\" data-number-column=\"true\"><thead><tr data-local-id=\"46258d43\"><th data-local-id=\"03aecd65\"><p><strong>Acceptance Criteria</strong></p></th><th><p><strong>Notes / Mockups</strong></p></th></tr></thead><tbody><tr><td data-local-id=\"bd5ce02d\"><p data-local-id=\"c8f83f9a\"><strong>GIVEN</strong> I have a list called &quot;Moving &amp; Packing&quot;</p><p><strong>WHEN</strong> I archive it</p><p><strong>THEN</strong> it no longer shows on the home page</p><p><strong>AND</strong> I&#039;m told it has been archived.</p></td><td><ul data-local-id=\"aa3d042d\"><li><p><strong>NOTE:</strong></p><ul><li><p>The button sits with Edit and Delete in <em>Todo Tally</em>.</p></li><li><p>Works the same way as <a href=\"https://example.atlassian.net/browse/TT-9\" data-card-appearance=\"inline\">https://example.atlassian.net/browse/TT-9</a>.</p></li></ul></li></ul></td></tr><tr><td><p><strong>GIVEN</strong> a list belongs to another user</p><p><strong>WHEN</strong> I try to archive it</p><p><strong>THEN</strong> I can&#039;t.</p></td><td><ul><li><p>N/A.</p></li></ul></td></tr></tbody></table>"
+    },
+    "Blockers": {
+     "id": "customfield_10123",
+     "value": "<ul><li><p><a href=\"https://example.atlassian.net/browse/TT-9\">TT-9</a> needs to be merged first.</p></li></ul>"
+    },
+    "Notes": {
+     "id": "customfield_10124",
+     "value": "<ul><li><p>N/A.</p></li></ul>"
+    },
+    "Status pages": {
+     "id": "customfield_10107",
+     "value": []
+    },
+    "Actual Start Date": {
+     "id": "customfield_10157"
+    },
+    "Definition of Done": {
+     "id": "customfield_10112"
+    },
+    "Technical Decisions": {
+     "id": "customfield_10113"
+    },
+    "Goal": {
+     "id": "customfield_10114"
+    }
+   }
+  }
+ }
+}

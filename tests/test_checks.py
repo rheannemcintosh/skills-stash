@@ -7,6 +7,7 @@
   the problems listed on the `expect:` lines of the comment under its heading.
 * Every `tests/fixtures/readback/<skill>-pass-*.json` must pass, and every
   `<skill>-fail-*.json` must fail with exactly the problems in its `_expect`.
+  What the checks can't tell must be exactly what is in its `_unsure`.
 * Every skill's copy of the checks must match `shared/check_work_item.py`.
 """
 
@@ -34,8 +35,8 @@ def run_check(skill, path):
     return result.returncode, output["items"], result.stderr
 
 
-def problems(item):
-    return [f"{p['field']}: {p['message']}" for p in item["problems"]]
+def problems(item, key="problems"):
+    return [f"{p['field']}: {p['message']}" for p in item[key]]
 
 
 def expectations(markdown):
@@ -79,6 +80,7 @@ class SkillChecks(unittest.TestCase):
                 self.assertTrue(items, f"{skill}: no examples found. {stderr}")
                 for item in items:
                     self.assertEqual(problems(item), [], f"{skill}: {item['title']}")
+                    self.assertEqual(problems(item, "unsure"), [], f"{skill}: {item['title']}")
                 self.assertEqual(code, 0)
 
     def test_broken_examples_fail(self):
@@ -101,8 +103,9 @@ class SkillChecks(unittest.TestCase):
             with self.subTest(file=path.name):
                 code, items, stderr = run_check(skill, path)
                 self.assertEqual(len(items), 1, stderr)
-                wanted = json.loads(path.read_text(encoding="utf-8")).get("_expect", [])
-                assert_exactly(self, problems(items[0]), wanted, path.name)
+                fixture = json.loads(path.read_text(encoding="utf-8"))
+                assert_exactly(self, problems(items[0]), fixture.get("_expect", []), path.name)
+                assert_exactly(self, problems(items[0], "unsure"), fixture.get("_unsure", []), path.name)
                 self.assertEqual(code, 0 if outcome == "pass" else 1)
 
 

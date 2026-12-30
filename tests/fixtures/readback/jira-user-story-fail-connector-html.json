@@ -1,0 +1,64 @@
+{
+ "_expect": [
+  "User Stories: bullet 1 must read",
+  "Acceptance Criteria: turn on Jira's number column",
+  "Acceptance Criteria: row 1: the criterion must have **GIVEN**, **WHEN** and **THEN**",
+  "Acceptance Criteria: row 1: the notes cell must be a bullet **NOTE:**"
+ ],
+ "data": {
+  "key": "TT-12",
+  "fields": {
+   "summary": "Archive a Finished List",
+   "description": "<p>The user can archive a finished list in <em>Todo Tally</em>, so it no longer shows on the home page.</p>",
+   "issuetype": {
+    "id": "10102",
+    "name": "User Story"
+   },
+   "labels": [],
+   "parent": {
+    "key": "TT-1",
+    "fields": {
+     "summary": "Manage Lists"
+    }
+   },
+   "customFields": {
+    "Why": {
+     "id": "customfield_10111",
+     "value": "<p>Finished lists clutter the home page, and deleting one loses its history. Archiving keeps the page clear without losing anything.</p>"
+    },
+    "User Stories": {
+     "id": "customfield_10120",
+     "value": "<ul><li><p><strong>As a</strong> user with finished lists, <strong>I want to</strong> archive them, <strong>So that</strong> I only see the lists I&#039;m using.</p></li></ul>"
+    },
+    "Acceptance Criteria": {
+     "id": "customfield_10121",
+     "value": "<table><thead><tr><th><p><strong>Acceptance Criteria</strong></p></th><th><p><strong>Notes / Mockups</strong></p></th></tr></thead><tbody><tr><td><p><strong>GIVEN</strong> I have a list<br><strong>WHEN</strong> I archive it<br><strong>THEN</strong> it no longer shows on the home page.</p></td><td><p>The button sits with Edit and Delete.</p></td></tr></tbody></table>"
+    },
+    "Blockers": {
+     "id": "customfield_10123",
+     "value": "<ul><li><p><a href=\"https://example.atlassian.net/browse/TT-9\">TT-9</a> needs to be merged first.</p></li></ul>"
+    },
+    "Notes": {
+     "id": "customfield_10124",
+     "value": "<ul><li><p>N/A.</p></li></ul>"
+    },
+    "Status pages": {
+     "id": "customfield_10107",
+     "value": []
+    },
+    "Actual Start Date": {
+     "id": "customfield_10157"
+    },
+    "Definition of Done": {
+     "id": "customfield_10112"
+    },
+    "Technical Decisions": {
+     "id": "customfield_10113"
+    },
+    "Goal": {
+     "id": "customfield_10114"
+    }
+   }
+  }
+ }
+}

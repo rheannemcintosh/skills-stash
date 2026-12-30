@@ -69,19 +69,28 @@ A bullet list, **one bullet per story**. Most items have one; add another when t
 
 **One table**, two columns with bold headers, **Acceptance Criteria** and **Notes / Mockups**, with _Jira_'s number column turned on. Don't add a number column of your own. One row per criterion.
 
-**The criterion cell** is **one paragraph** with a hard break before each keyword:
+**The criterion cell** has **one paragraph for each keyword**:
 
 > **GIVEN** I'm creating or editing a category
+>
 > **WHEN** I enter a description and save
+>
 > **THEN** the description is saved with the category.
 
-- **GIVEN**, **WHEN**, **THEN** in bold capitals, each on its own line. **AND** is optional, on its own line, after THEN (or after GIVEN for a second condition).
+- **GIVEN**, **WHEN**, **THEN** in bold capitals, each starting its own paragraph. **AND** is optional, in its own paragraph, after THEN (or after GIVEN for a second condition).
 - Write in the **first person**, as the user: "I'm on…", "I click…", "I see…".
 - Use concrete examples where they make the rule clear: `a calendar item from 09:07 to 09:23`, `"120 / 255"`.
 - End the criterion with a **full stop**.
-- Never put GIVEN, WHEN and THEN on one line.
+- Never put GIVEN, WHEN and THEN on one line, or in one paragraph with line breaks.
 
-**The notes cell** is a **plain paragraph**, one or more short sentences, not a list. Use it for the detail a builder needs that isn't the rule itself: where something appears, limits, the exact wording or format, what existing data does, and links to other work items. Write `N/A.` when there's nothing to add.
+**The notes cell** is a **bullet list**: a bullet saying **NOTE:** in bold, with each note as a bullet nested under it. Most cells have one note:
+
+> * **NOTE:**
+>   * Plain text, up to 255 characters.
+
+When there's nothing to add, it is a single bullet, `N/A.`, with no **NOTE:**. Each note is one or more short sentences ending in a full stop. Use the cell for the detail a builder needs that isn't the rule itself: where something appears, limits, the exact wording or format, what existing data does, and links to other work items.
+
+Stories written before this layout stay as they are. Don't change one unless the user asks.
 
 **Cover more than the happy path.** Between them, the rows usually cover:
 
@@ -117,7 +126,7 @@ A bullet list of anything useful that fits nowhere else, such as later stories t
 
 1. **Check the draft, then show it.** Write the draft as markdown laid out like `references/examples.md`, save it to a file and run `python3 scripts/check_work_item.py <draft>.md` from this skill's folder. It needs only _Python_ 3, with nothing to install. Fix everything it lists and run it again until it passes, then show the draft to the user: the summary, the description, each field as markdown, and the Acceptance Criteria as a table. Wait for their go-ahead or changes.
 2. **Create the work item** with issue type `User Story` in the given space, with the summary, the description (markdown is fine) and the parent epic if there is one.
-3. **Fill the five fields** on the new work item, each as its own ADF document (see `references/adf.md`). Always send the Acceptance Criteria table as **ADF**: a markdown table loses the line breaks inside its cells. On the `rheanne-mcintosh.atlassian.net` site the field IDs are:
+3. **Fill the five fields** on the new work item, each as its own ADF document (see `references/adf.md`). Always send the Acceptance Criteria table as **ADF**: a markdown table loses the paragraphs and bullets inside its cells. On the `rheanne-mcintosh.atlassian.net` site the field IDs are:
 
    | Field | ID |
    |---|---|
@@ -129,7 +138,7 @@ A bullet list of anything useful that fits nowhere else, such as later stories t
 
    On any other site, look the fields up by name in the User Story type's create metadata first: IDs differ between sites.
 
-4. **Read it back** with those field IDs. Check every field has content, and that in the Acceptance Criteria each **WHEN** and **THEN** starts its own line. Some tools' markdown output hides line breaks inside table cells, so if it looks run together, read the rendered field before changing anything. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads both REST API ADF and connector markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists.
+4. **Read it back** with those field IDs. Check every field has content, and that in the Acceptance Criteria each **WHEN** and **THEN** starts its own paragraph and the notes are nested bullets. If the tool can return HTML, ask for it (`responseContentFormat: "html"` in the Atlassian connector): its markdown puts each cell on one line, so the script can only say it can't tell whether the layout is right. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads REST API ADF, and connector HTML or markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists.
 5. Give the user the work item's key and link.
 
 Any tool that can call the Jira REST API works: an Atlassian MCP connector (`createJiraIssue`, `editJiraIssue`, `getJiraIssue`) or `POST /rest/api/3/issue` and `PUT /rest/api/3/issue/{key}` directly. If no Jira tool is available, give the user the draft and the JSON payload from `references/adf.md` instead.
@@ -142,9 +151,9 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - Why is one paragraph, third person, about the value to the user.
 - Every User Stories bullet has bold **As a** / **I want to** / **So that**, separated by hard breaks.
 - The Acceptance Criteria table has its number column on and exactly two columns with bold headers.
-- Every criterion is one paragraph, first person, with **GIVEN** / **WHEN** / **THEN** (and any **AND**) on their own lines, ending in a full stop.
-- Every notes cell is a plain paragraph or `N/A.`.
+- Every criterion is in the first person, with **GIVEN** / **WHEN** / **THEN** (and any **AND**) in their own paragraphs, ending in a full stop.
+- Every notes cell is a **NOTE:** bullet with its notes nested under it, or a single `N/A.` bullet.
 - The criteria cover more than the happy path.
 - Nothing technical in any field, and no Definition of Done or Technical Decisions.
 - Blockers and Notes are filled in, with `N/A.` when empty.
-- `scripts/check_work_item.py` passes on the draft and on the read-back.
+- `scripts/check_work_item.py` passes on the draft and on the read-back, with nothing it can't tell.

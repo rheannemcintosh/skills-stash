@@ -14,12 +14,14 @@ DRAFT is either
     `**Description:**` and one `**<Field>:**` per field, with several work
     items split by `## ` headings; or
   * the JSON of a work item read back from Jira, from the REST API
-    (`GET /rest/api/3/issue/{key}`) or an MCP connector, with fields as ADF or
-    markdown.
+    (`GET /rest/api/3/issue/{key}`) or an MCP connector, with fields as ADF,
+    HTML or markdown.
 Use `-` to read from standard input.
 
-Exit status: 0 when every work item passes, 1 when any has problems, 2 when
-the input can't be read.
+Exit status: 0 when no work item has problems, 1 when any has, 2 when the
+input can't be read. Markdown from a connector hides the line breaks and lists
+inside table cells, so those are listed as something the script can't tell,
+which isn't a problem. Read the work item back as HTML to check them.
 
 The script checks layout only: which fields are there, their shape (paragraph,
 bullet list, numbered list or table), full stops, `N/A.` and sentence counts.
@@ -31,6 +33,7 @@ import argparse
 import json
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 # Every field any work item type uses. A field from this list that isn't
@@ -101,11 +104,18 @@ FIELD_LABEL_IN_TEXT = re.compile(
 USER_STORY = re.compile(
     r"\*\*As an?\*\* [^\n]+\n\*\*I want(?: to)?\*\* [^\n]+\n\*\*So that\*\* [^\n]+"
 )
-CRITERION = re.compile(
-    r"\*\*GIVEN\*\* [^\n]+(\n\*\*AND\*\* [^\n]+)*"
-    r"\n\*\*WHEN\*\* [^\n]+"
-    r"\n\*\*THEN\*\* [^\n]+(\n\*\*AND\*\* [^\n]+)*"
+# {gap} is what separates the parts: a new paragraph, or a space when a
+# connector's markdown has run them together.
+CRITERION_PARTS = (
+    r"\*\*GIVEN\*\* [^\n]+?({gap}\*\*AND\*\* [^\n]+?)*"
+    r"{gap}\*\*WHEN\*\* [^\n]+?"
+    r"{gap}\*\*THEN\*\* [^\n]+?({gap}\*\*AND\*\* [^\n]+?)*"
 )
+CRITERION = re.compile(CRITERION_PARTS.replace("{gap}", r"\n\n"))
+CRITERION_RUN_TOGETHER = re.compile(CRITERION_PARTS.replace("{gap}", " "))
+KEYWORD_INSIDE_A_LINE = re.compile(r"[^\n]\*\*(GIVEN|WHEN|THEN|AND)\*\*")
+NOTES_CELL = re.compile(r"\* \*\*NOTE:\*\*(\n {2,}\* [^\n]+)+")
+NOTES_RUN_TOGETHER = re.compile(r"\*\*NOTE:\*\* [^\n]+")
 CODE_CELL = re.compile(r"`[^`]+`")
 
 
@@ -120,13 +130,26 @@ def inline(text):
     return "\n".join(part.strip() for part in text.split("\n")).strip()
 
 
+def cell_text(text):
+    """A table cell's text, keeping the indent that nests one bullet in another."""
+    lines = []
+    for part in HARD_BREAK.sub("\n", text.strip()).split("\n"):
+        bullet = BULLET.match(part)
+        if bullet:
+            nested = len(bullet.group("indent")) >= 2
+            lines.append(("  " if nested else "") + "* " + bullet.group("text").strip())
+        else:
+            lines.append(part.strip())
+    return "\n".join(lines)
+
+
 def split_row(line):
     line = line.strip()
     if line.startswith("|"):
         line = line[1:]
     if line.endswith("|"):
         line = line[:-1]
-    return [inline(cell) for cell in line.split("|")]
+    return [cell_text(cell) for cell in line.split("|")]
 
 
 def parse_blocks(lines):
@@ -134,19 +157,24 @@ def parse_blocks(lines):
     blocks = []
     paragraph = []
     last = None  # kind of the block the previous non-blank line belonged to
+    broken = False  # whether the previous line ended in a hard break
+
+    def ends_in_hard_break(line):
+        """Two trailing spaces or a backslash end a line with a hard break."""
+        return line.endswith("  ") or line.rstrip().endswith("\\")
 
     def flush():
         if paragraph:
             text = ""
             for part in paragraph:
-                # Two trailing spaces or a backslash end a line with a hard break.
-                hard = part.endswith("  ") or part.rstrip().endswith("\\")
+                hard = ends_in_hard_break(part)
                 text += part.strip().rstrip("\\").rstrip() + ("\n" if hard else " ")
             blocks.append({"kind": "paragraph", "text": inline(text)})
             paragraph.clear()
 
     for raw in lines:
         line = raw.rstrip("\n")
+        after_break, broken = broken, ends_in_hard_break(line)
         if not line.strip():
             flush()
             if last == "paragraph":
@@ -180,7 +208,7 @@ def parse_blocks(lines):
             kind = "numbered"
         if item:
             flush()
-            text = inline(item.group("text"))
+            text = inline(item.group("text").rstrip().rstrip("\\"))
             nested = len(item.group("indent").expandtabs(4)) >= 2
             if (
                 nested
@@ -207,7 +235,8 @@ def parse_blocks(lines):
             target = blocks[-1]["items"][-1]
             if target["children"]:
                 target = target["children"][-1]
-            target["text"] = inline(target["text"] + " " + line.strip())
+            joiner = "\n" if after_break else " "
+            target["text"] = inline(target["text"] + joiner + line.strip().rstrip("\\"))
             continue
 
         paragraph.append(line)
@@ -313,13 +342,22 @@ def adf_list_items(node):
     return items
 
 
+def list_lines(items, indent=""):
+    """A list inside a table cell, one line per bullet, with nested ones indented."""
+    lines = []
+    for item in items:
+        lines.append(f"{indent}* {item['text']}")
+        lines.extend(list_lines(item["children"], indent + "  "))
+    return lines
+
+
 def adf_cell(cell):
     parts = []
     for child in cell.get("content", []) or []:
         if child.get("type") == "paragraph":
             parts.append(adf_inline(child.get("content")))
         elif child.get("type") in ("bulletList", "orderedList"):
-            parts.extend("* " + item["text"] for item in adf_list_items(child))
+            parts.append("\n".join(list_lines(adf_list_items(child))))
         else:
             parts.append(adf_inline(child.get("content")))
     return "\n\n".join(parts)
@@ -353,6 +391,81 @@ def adf_blocks(doc):
     return blocks
 
 
+class HtmlToAdf(HTMLParser):
+    """Turn the HTML a connector returns into ADF, so both are checked the same way."""
+
+    MARKS = {"strong": "strong", "b": "strong", "em": "em", "i": "em", "code": "code"}
+    BLOCKS = {
+        "p": "paragraph", "ul": "bulletList", "ol": "orderedList", "li": "listItem",
+        "table": "table", "tr": "tableRow", "th": "tableHeader", "td": "tableCell",
+        "pre": "codeBlock", "blockquote": "blockquote", "hr": "rule",
+        **{f"h{n}": "heading" for n in range(1, 7)},
+    }
+    HOLDS_TEXT = ("paragraph", "heading", "codeBlock")
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.doc = {"type": "doc", "content": []}
+        self.open = [("", self.doc)]  # (tag, node), innermost last
+        self.marks = []  # (tag, mark), innermost last
+        self.card = False
+
+    def add(self, node):
+        """Add text or a line break, giving it a paragraph if it has none."""
+        parent = self.open[-1][1]
+        if parent["type"] not in self.HOLDS_TEXT:
+            content = parent["content"]
+            if not content or not content[-1].get("loose"):
+                content.append({"type": "paragraph", "content": [], "loose": True})
+            parent = content[-1]
+        parent["content"].append(node)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "br":
+            self.add({"type": "hardBreak"})
+        elif tag == "a":
+            self.card = "data-card-appearance" in attrs
+            if self.card:
+                self.add({"type": "inlineCard", "attrs": {"url": attrs.get("href") or ""}})
+            self.marks.append((tag, {"type": "link", "attrs": {"href": attrs.get("href") or ""}}))
+        elif tag in self.MARKS:
+            self.marks.append((tag, {"type": self.MARKS[tag]}))
+        elif tag in self.BLOCKS:
+            node = {"type": self.BLOCKS[tag], "content": []}
+            if tag == "table":
+                node["attrs"] = {"isNumberColumnEnabled": attrs.get("data-number-column") == "true"}
+            self.open[-1][1]["content"].append(node)
+            if tag != "hr":
+                self.open.append((tag, node))
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.card = False
+        for stack, first in ((self.marks, 0), (self.open, 1)):
+            for n in range(len(stack) - 1, first - 1, -1):
+                if stack[n][0] == tag:
+                    del stack[n:]
+                    return
+
+    def handle_data(self, data):
+        inside_text = self.open[-1][1]["type"] in self.HOLDS_TEXT
+        if self.card or not (inside_text or data.strip()):
+            return
+        self.add({"type": "text", "text": re.sub(r"\s+", " ", data),
+                  "marks": [mark for _, mark in self.marks]})
+
+
+HTML_START = re.compile(r"\s*<(p|ul|ol|table|h[1-6]|pre|blockquote|hr)\b[^>]*>", re.I)
+
+
+def html_blocks(text):
+    parser = HtmlToAdf()
+    parser.feed(text)
+    parser.close()
+    return adf_blocks(parser.doc)
+
+
 def value_to_blocks(value):
     if value is None:
         return []
@@ -361,13 +474,23 @@ def value_to_blocks(value):
     if isinstance(value, dict) and value.get("type") == "doc":
         return adf_blocks(value)
     if isinstance(value, str):
-        return parse_blocks(value.splitlines())
+        if HTML_START.match(value):
+            return html_blocks(value)
+        blocks = parse_blocks(value.splitlines())
+        for block in blocks:
+            if block["kind"] == "table":
+                # Markdown puts a cell on one line, whatever its layout in Jira.
+                block["cells_run_together"] = True
+        return blocks
     if isinstance(value, list):
         if not value:
             return []
         return [{"kind": "paragraph", "text": ", ".join(f"`{v}`" for v in value)}]
     if isinstance(value, dict) and "key" in value:
         return [{"kind": "paragraph", "text": value["key"]}]
+    if isinstance(value, dict) and "id" in value:
+        # A connector returns an empty field as its ID with no value.
+        return []
     return [{"kind": "paragraph", "text": str(value)}]
 
 
@@ -463,9 +586,13 @@ class Checker:
         self.type = rules["type"]
         self.a_type = rules.get("article", "a") + " " + self.type
         self.problems = []
+        self.unsure = []
 
     def add(self, field, message):
         self.problems.append({"field": field, "message": message})
+
+    def cant_tell(self, field, message):
+        self.unsure.append({"field": field, "message": message})
 
     # -- shapes -------------------------------------------------------------
 
@@ -579,24 +706,48 @@ class Checker:
             self.add(field, "the header cells must be in bold.")
         if block.get("number_column") is False:
             self.add(field, "turn on Jira's number column (`isNumberColumnEnabled`).")
+        run_together = block.get("cells_run_together", False)
         for n, row in enumerate(block["rows"][1:], 1):
             if len(row) != 2:
                 continue
             criterion, notes = row[0].strip(), row[1].strip()
-            if not CRITERION.fullmatch(criterion):
-                self.add(
-                    field,
-                    f"row {n}: the criterion must be one paragraph with **GIVEN**, **WHEN** and "
-                    "**THEN** (and any **AND**) in bold, each starting its own line.",
-                )
-            if not ends_in_full_stop(criterion):
-                self.add(field, f"row {n}: the criterion must end in a full stop.")
-            if self.na_check(field, notes, True, f"row {n}: the notes cell "):
-                continue
-            if "\n" in notes or notes.startswith(("* ", "- ")):
-                self.add(field, f"row {n}: the notes cell must be one plain paragraph, not a list or several lines.")
-            elif not ends_in_full_stop(notes):
-                self.add(field, f"row {n}: the notes cell must end in a full stop.")
+            self.criterion_cell(field, n, criterion, run_together)
+            self.notes_cell(field, n, notes, run_together)
+        if run_together:
+            self.cant_tell(
+                field,
+                "markdown hides the paragraphs and bullets inside a table's cells. "
+                "Read the work item back as HTML or ADF to check them.",
+            )
+
+    def criterion_cell(self, field, n, criterion, run_together):
+        pattern = CRITERION_RUN_TOGETHER if run_together else CRITERION
+        if not pattern.fullmatch(criterion) or (
+            not run_together and KEYWORD_INSIDE_A_LINE.search(criterion)
+        ):
+            self.add(
+                field,
+                f"row {n}: the criterion must have **GIVEN**, **WHEN** and **THEN** (and any "
+                "**AND**) in bold, each starting its own paragraph.",
+            )
+        if not ends_in_full_stop(criterion):
+            self.add(field, f"row {n}: the criterion must end in a full stop.")
+
+    def notes_cell(self, field, n, notes, run_together):
+        if notes == (NA if run_together else f"* {NA}"):
+            return
+        pattern = NOTES_RUN_TOGETHER if run_together else NOTES_CELL
+        if not pattern.fullmatch(notes):
+            self.add(
+                field,
+                f"row {n}: the notes cell must be a bullet **NOTE:** with each note as a bullet "
+                "nested under it, or a single bullet `N/A.`.",
+            )
+            return
+        for note in [notes] if run_together else notes.split("\n")[1:]:
+            if not ends_in_full_stop(note):
+                self.add(field, f"row {n}: every note must end in a full stop.")
+                break
 
     def shape_updates_table(self, field, blocks, rule):
         block = self.table(field, blocks, ["Package", "From", "To"])
@@ -732,8 +883,14 @@ class Checker:
 
 
 def check_items(items, rules):
-    return [{"title": item["title"], "summary": text_of(item["fields"].get("Summary", [])),
-             "problems": Checker(rules).check(item)} for item in items]
+    results = []
+    for item in items:
+        checker = Checker(rules)
+        problems = checker.check(item)
+        results.append({"title": item["title"],
+                        "summary": text_of(item["fields"].get("Summary", [])),
+                        "problems": problems, "unsure": checker.unsure})
+    return results
 
 
 # ---------------------------------------------------------------------------
@@ -786,7 +943,9 @@ def main(argv=None):
                 for problem in result["problems"]:
                     print(f"  - {problem['field']}: {problem['message']}")
             else:
-                print(f"✓ {name}")
+                print(f"{'?' if result['unsure'] else '✓'} {name}")
+            for unsure in result["unsure"]:
+                print(f"  ? {unsure['field']}: can't tell, as {unsure['message']}")
         print(f"\n{len(results)} {rules['type']} work item(s) checked, {len(failed)} with problems.")
     return 1 if failed else 0
 

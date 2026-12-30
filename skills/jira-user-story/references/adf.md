@@ -43,8 +43,8 @@ Each story is **one paragraph** with a `hardBreak` between its three parts. Add 
 
 - `isNumberColumnEnabled: true`, and no number column of your own.
 - Two columns. The header row uses `tableHeader` cells with **bold** text.
-- Each criterion is **one paragraph**, with a `hardBreak` before **WHEN**, **THEN** and any **AND**.
-- Each notes cell is **one plain paragraph**, never a list.
+- Each criterion has **one paragraph per keyword**: **GIVEN**, **WHEN**, **THEN** and any **AND**. No `hardBreak`.
+- Each notes cell is a **bullet list**: a **NOTE:** bullet holding a nested list of the notes, or a single `N/A.` bullet.
 
 ```json
 { "type": "doc", "version": 1, "content": [
@@ -56,34 +56,43 @@ Each story is **one paragraph** with a `hardBreak` between its three parts. Add 
     { "type": "tableRow", "content": [
       { "type": "tableCell", "attrs": {}, "content": [ { "type": "paragraph", "content": [
         { "type": "text", "text": "GIVEN", "marks": [ { "type": "strong" } ] },
-        { "type": "text", "text": " the description is already 255 characters" },
-        { "type": "hardBreak" },
+        { "type": "text", "text": " the description is already 255 characters" }
+      ] }, { "type": "paragraph", "content": [
         { "type": "text", "text": "WHEN", "marks": [ { "type": "strong" } ] },
-        { "type": "text", "text": " I try to type or paste more" },
-        { "type": "hardBreak" },
+        { "type": "text", "text": " I try to type or paste more" }
+      ] }, { "type": "paragraph", "content": [
         { "type": "text", "text": "THEN", "marks": [ { "type": "strong" } ] },
-        { "type": "text", "text": " nothing more is added" },
-        { "type": "hardBreak" },
+        { "type": "text", "text": " nothing more is added" }
+      ] }, { "type": "paragraph", "content": [
         { "type": "text", "text": "AND", "marks": [ { "type": "strong" } ] },
         { "type": "text", "text": " I'm told the description cannot be longer than 255 characters." }
       ] } ] },
-      { "type": "tableCell", "attrs": {}, "content": [ { "type": "paragraph", "content": [
-        { "type": "text", "text": "The message goes away once I delete a character." }
+      { "type": "tableCell", "attrs": {}, "content": [ { "type": "bulletList", "content": [
+        { "type": "listItem", "content": [
+          { "type": "paragraph", "content": [ { "type": "text", "text": "NOTE:", "marks": [ { "type": "strong" } ] } ] },
+          { "type": "bulletList", "content": [
+            { "type": "listItem", "content": [ { "type": "paragraph", "content": [
+              { "type": "text", "text": "The message goes away once I delete a character." }
+            ] } ] }
+          ] }
+        ] }
       ] } ] }
     ] },
     { "type": "tableRow", "content": [
       { "type": "tableCell", "attrs": {}, "content": [ { "type": "paragraph", "content": [
         { "type": "text", "text": "GIVEN", "marks": [ { "type": "strong" } ] },
-        { "type": "text", "text": " a category has a description" },
-        { "type": "hardBreak" },
+        { "type": "text", "text": " a category has a description" }
+      ] }, { "type": "paragraph", "content": [
         { "type": "text", "text": "WHEN", "marks": [ { "type": "strong" } ] },
-        { "type": "text", "text": " I clear it and save" },
-        { "type": "hardBreak" },
+        { "type": "text", "text": " I clear it and save" }
+      ] }, { "type": "paragraph", "content": [
         { "type": "text", "text": "THEN", "marks": [ { "type": "strong" } ] },
         { "type": "text", "text": " the category no longer has a description." }
       ] } ] },
-      { "type": "tableCell", "attrs": {}, "content": [ { "type": "paragraph", "content": [
-        { "type": "text", "text": "N/A." }
+      { "type": "tableCell", "attrs": {}, "content": [ { "type": "bulletList", "content": [
+        { "type": "listItem", "content": [ { "type": "paragraph", "content": [
+          { "type": "text", "text": "N/A." }
+        ] } ] }
       ] } ] }
     ] }
   ] }

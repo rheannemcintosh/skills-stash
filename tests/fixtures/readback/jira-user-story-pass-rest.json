@@ -189,10 +189,12 @@
             {
              "type": "text",
              "text": " I'm creating or editing a category"
-            },
-            {
-             "type": "hardBreak"
-            },
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "content": [
             {
              "type": "text",
              "text": "WHEN ",
@@ -205,10 +207,12 @@
             {
              "type": "text",
              "text": "I enter a description and save"
-            },
-            {
-             "type": "hardBreak"
-            },
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "content": [
             {
              "type": "text",
              "text": "THEN",
@@ -231,11 +235,45 @@
          "attrs": {},
          "content": [
           {
-           "type": "paragraph",
+           "type": "bulletList",
            "content": [
             {
-             "type": "text",
-             "text": "Shown as a text box under the name. Plain text, up to 255 characters."
+             "type": "listItem",
+             "content": [
+              {
+               "type": "paragraph",
+               "content": [
+                {
+                 "type": "text",
+                 "text": "NOTE:",
+                 "marks": [
+                  {
+                   "type": "strong"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "type": "bulletList",
+               "content": [
+                {
+                 "type": "listItem",
+                 "content": [
+                  {
+                   "type": "paragraph",
+                   "content": [
+                    {
+                     "type": "text",
+                     "text": "Shown as a text box under the name. Plain text, up to 255 characters."
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
             }
            ]
           }
@@ -265,10 +303,12 @@
             {
              "type": "text",
              "text": " the description is already 255 characters"
-            },
-            {
-             "type": "hardBreak"
-            },
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "content": [
             {
              "type": "text",
              "text": "WHEN ",
@@ -281,10 +321,12 @@
             {
              "type": "text",
              "text": "I try to type or paste more"
-            },
-            {
-             "type": "hardBreak"
-            },
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "content": [
             {
              "type": "text",
              "text": "THEN",
@@ -297,10 +339,12 @@
             {
              "type": "text",
              "text": " nothing more is added"
-            },
-            {
-             "type": "hardBreak"
-            },
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "content": [
             {
              "type": "text",
              "text": "AND",
@@ -323,11 +367,45 @@
          "attrs": {},
          "content": [
           {
-           "type": "paragraph",
+           "type": "bulletList",
            "content": [
             {
-             "type": "text",
-             "text": "The message goes away once I delete a character."
+             "type": "listItem",
+             "content": [
+              {
+               "type": "paragraph",
+               "content": [
+                {
+                 "type": "text",
+                 "text": "NOTE:",
+                 "marks": [
+                  {
+                   "type": "strong"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "type": "bulletList",
+               "content": [
+                {
+                 "type": "listItem",
+                 "content": [
+                  {
+                   "type": "paragraph",
+                   "content": [
+                    {
+                     "type": "text",
+                     "text": "The message goes away once I delete a character."
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
             }
            ]
           }
@@ -357,10 +435,12 @@
             {
              "type": "text",
              "text": " a category has a description"
-            },
-            {
-             "type": "hardBreak"
-            },
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "content": [
             {
              "type": "text",
              "text": "WHEN ",
@@ -373,10 +453,12 @@
             {
              "type": "text",
              "text": "I clear it and save"
-            },
-            {
-             "type": "hardBreak"
-            },
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "content": [
             {
              "type": "text",
              "text": "THEN",
@@ -399,11 +481,21 @@
          "attrs": {},
          "content": [
           {
-           "type": "paragraph",
+           "type": "bulletList",
            "content": [
             {
-             "type": "text",
-             "text": "N/A."
+             "type": "listItem",
+             "content": [
+              {
+               "type": "paragraph",
+               "content": [
+                {
+                 "type": "text",
+                 "text": "N/A."
+                }
+               ]
+              }
+             ]
             }
            ]
           }
