@@ -52,12 +52,14 @@ If the space already has work items, Jira may ask how to move them to the new wo
 
   | Column | Status |
   |---|---|
-  | Kanban backlog | Idea |
+  | Backlog | Idea |
   | To Do | To Do |
   | In Progress | In Progress |
   | Testing | Testing |
   | Done | Done |
   | Cancelled | Cancelled |
+
+  **Backlog** here is the space Jira keeps away from the board, which some screens call **Kanban backlog**. A new board also has an ordinary column called Backlog, which has to go.
 
 - **Tabs**, in this order: Summary, Backlog, Kanban board, Timeline, List. Remove the rest.
 - **Swimlanes:** None.
@@ -68,7 +70,7 @@ Then turn **Standups in Jira** off in the space's **Features**. New spaces start
 
 A new space should already have the right name, swimlanes, time zone and scrolling, but check them. An older space may not.
 
-Never select **Simplify workflow**: the workflow is shared with the other spaces.
+Never select **Simplify workflow**, and never rename, delete or create a status while setting up the columns: the workflow and its statuses are shared with the other spaces.
 
 ## Step 5: Check it
 

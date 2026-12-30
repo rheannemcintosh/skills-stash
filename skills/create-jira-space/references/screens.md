@@ -40,15 +40,24 @@ Open the board, select **⋯** next to its name, then **Board settings**.
 3. Select **Save filter**, then **Save changes**. Don't choose **Save as a copy**, because the board would keep using the old one.
 4. Reload **Details** and check **Filter query** has changed.
 
-**Columns:** in **Columns and statuses**, under **Map statuses to columns**. A new board has Backlog, Selected for development, In Progress and Done. Changes save as you make them.
+**Columns:** on the **Kanban board** tab, select the **⋯** at the right-hand end of the toolbar, then **Configure columns**. This isn't the **⋯** next to the board's name, which leads to **Board settings**.
 
-1. Move the **Idea** status into **Kanban backlog**.
-2. Delete the **Backlog** column with its bin icon.
-3. Rename the **Selected for development** column to `To Do`.
-4. Select **+** to add `Testing`, then again to add `Cancelled`.
+It opens a window. Nothing is saved until you select **Publish**, and closing it or selecting **Cancel** loses the changes. **Backlog**, described as "A dedicated space away from the board", is always there and is separate from the board's own columns. **Hidden statuses** holds the statuses that don't show on the board.
+
+A new board has its own Backlog column, then Selected for development, In Progress and Done. Each column and status has a **⋯** menu, which appears when you hover over it.
+
+*Unchecked: these steps come from looking at the window on a board that was already set up. They haven't been tried on a new space. Correct them here the first time they are.*
+
+1. Move the **Idea** status into the **Backlog** described above, with **Move status left** in its **⋯** menu.
+2. Remove the board's own **Backlog** column with **Remove column** in its **⋯** menu.
+3. Select the name of the **Selected for development** column and change it to `To Do`.
+4. Select **+** after the last column to add `Testing`, then again to add `Cancelled`.
 5. Move the **To Do**, **Testing** and **Cancelled** statuses into the columns with the same names.
-6. Move the **Selected for development** status into **Unmapped statuses**. It then disappears.
-7. Move the **Testing** column before **Done**.
+6. Hide the **Selected for development** status with **Hide status** in its **⋯** menu.
+7. Move the **Testing** column before **Done** with **Move column left** in its **⋯** menu.
+8. Check the columns and statuses against Step 4, then select **Publish**.
+
+Only move or hide statuses here. Never rename, delete or create one, even though the window says you can: the statuses belong to the workflow every space shares. If a step seems to need it, select **Cancel** and ask the user.
 
 **Tabs:** on the board itself.
 
@@ -72,8 +81,8 @@ Open the board, select **⋯** next to its name, then **Board settings**.
 
 ### When a click doesn't work
 
-- **Dragging a status does nothing:** select its card, press Space to pick it up, use the left and right arrow keys to move it one column at a time, then press Space to drop it. Columns move the same way, from the handle beside their name.
-- **Not all the columns are visible:** make the browser window wider.
+- **Dragging a status or column does nothing:** use the move options in its **⋯** menu instead, which move it one column at a time.
+- **Not all the columns are visible:** scroll the **Configure columns** window sideways, or make the browser window wider.
 - **The sub-filter doesn't take what you type:** the first click only opens the editor. Click inside it again, select everything, then type.
 - **Renaming adds to the old name instead of replacing it:** triple-click the name so it is all selected, then type.
 - **A tab's ⋯ can't be clicked:** it only appears while the pointer is over the tab. Hover first, then click straight away.
@@ -81,6 +90,8 @@ Open the board, select **⋯** next to its name, then **Board settings**.
 ## Turn off Standups
 
 In **Space settings → Features**, or `<site>/jira/software/c/projects/<KEY>/settings/features`, switch **Standups in Jira** off. It saves straight away.
+
+**Stand-up** stays in the board's toolbar **⋯** menu even when this is off, so check the switch and not the menu.
 
 ## Clear up
 
