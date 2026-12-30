@@ -104,7 +104,8 @@ The year's _Dependabot_ epic, named `Dependabot Updates for <YYYY>` after the ye
 3. **Fill Updates** as an ADF table (see `references/adf.md`). Markdown tables don't always convert, so send ADF.
 4. **Read it back** with `customfield_10156` and check the table has every package, the versions are in code marks, and the names in the description are still in italics. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads both REST API ADF and connector markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists.
 5. **Link the pull request**: rename it to `<KEY> | <summary>` (e.g. `CC-150 | Bump npm Dependencies [26-12-05]`), so _GitHub for Jira_ links the two, and label it with the epic as `<EPIC KEY> | <epic summary>`. _Dependabot_'s branch names can't be changed, so the title is the only link. Ask before editing the pull request if the user only asked for the work item.
-6. Give the user the work item's key and link.
+6. **Assign the pull request** to the user if it has no assignee, whenever you link it.
+7. Give the user the work item's key and link.
 
 Any tool that can call the Jira REST API works: an Atlassian MCP connector (`createJiraIssue`, `editJiraIssue`, `getJiraIssue`) or `POST /rest/api/3/issue` and `PUT /rest/api/3/issue/{key}` directly. If no Jira tool is available, give the user the draft and the JSON payload from `references/adf.md` instead.
 

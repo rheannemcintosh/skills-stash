@@ -1,6 +1,6 @@
 ---
 name: finish-work-item
-description: Finish off a work item once its pull request is merged - check every criterion, tidy the pull request, then set the dates, assignee and Done status in Jira, and offer to archive the session. Use this skill whenever someone says "merged", "merged, update Jira", "update the Jira", "that's done" or "mark it as done", says a finished work item has no dates or assignee, or asks for old work items or merged pull requests to be tidied up. Do not use it to merge a pull request, to open or write one (use pull-request), or to start work on a work item (use implement-work-item).
+description: Finish off a work item once its pull request is merged, or an epic once all its work is done - check every criterion, tidy the pull request, then set the dates, assignee and Done status in Jira, and offer to archive the session. Use this skill whenever someone says "merged", "merged, update Jira", "update the Jira", "that's done" or "mark it as done", asks to finish or close an epic, says a finished work item has no dates or assignee, or asks for old work items or merged pull requests to be tidied up. Do not use it to merge a pull request, to open or write one (use pull-request), or to start work on a work item (use implement-work-item).
 ---
 
 # Finish a Work Item
@@ -22,6 +22,8 @@ gh pr view <number or branch> --json number,title,state,createdAt,mergedAt,baseR
 
 Several can be finished in one go. Do every step for each one.
 
+**For an epic,** go to [Finish an epic](#finish-an-epic) instead.
+
 ## Step 2: Check the criteria
 
 Read the work item from _Jira_ and compare its criteria with the pull request's checklist. For each one that isn't ticked:
@@ -35,6 +37,8 @@ Read the work item from _Jira_ and compare its criteria with the pull request's 
 
 **Never tick something to make the list look finished.** The user saying they tested it counts as a check.
 
+A Dependency Update has no criteria, so skip this step for one.
+
 ## Step 3: Tidy the pull request
 
 Follow the `pull-request` skill's format, changing only what needs it:
@@ -44,7 +48,9 @@ Follow the `pull-request` skill's format, changing only what needs it:
 - Leave only the coding agent in Notes. If another note says something a reader needs, move it into Work first. Keep any the user wrote or asked for.
 - Assign it to the user, and add the epic's label, if either is missing.
 
-Start from the description as it is now on _GitHub_, and run that skill's `scripts/check_pull_request.py` on the result.
+**For a pull request _Dependabot_ opened,** only add the assignee and the epic's label. Nothing assigns it before this, as the workflow that names and labels it doesn't. Leave its description alone: it is _Dependabot_'s, and doesn't follow the format.
+
+Otherwise, start from the description as it is now on _GitHub_, and run that skill's `scripts/check_pull_request.py` on the result.
 
 ## Step 4: Update the work item
 
@@ -58,7 +64,7 @@ Start from the description as it is now on _GitHub_, and run that skill's `scrip
 - On any other site, look the date fields up by name. If it has none, ask.
 - _GitHub_'s times are in UTC. Turn them into the user's own time zone before taking the day, as a late-night merge can land on the wrong date.
 - **Keep a date that is already there.** If it disagrees with the pull request, say so and ask.
-- Start date and Due date are the _planned_ dates. Leave them alone.
+- Start date and Due date are for epics. Leave them alone on anything else.
 - Set the fields first and move it to Done last. If any criterion is still open from Step 2, ask before moving it.
 
 Then read the work item back and check all four.
@@ -67,7 +73,7 @@ Then read the work item back and check all four.
 
 Mention these in a line each, and do them only if the user says yes:
 
-- **The epic:** every work item in it is now done, so it may be ready to finish too.
+- **The epic:** every work item in it is now done, so it may be ready to finish too. See [Finish an epic](#finish-an-epic).
 - **A local test copy** is still running for this branch. The `test-locally` skill stops it.
 - **The branch or worktree** is no longer needed.
 - **The pull request was for a skill** in the _Skills Stash_. `update-skills-stash` installs it.
@@ -88,11 +94,31 @@ Finished sessions pile up and hide the ones that still need attention. If your t
 
 If your tool can't archive sessions, leave this step out.
 
+## Finish an epic
+
+An epic has no pull request, so its dates come from the work items in it. The user asking to finish the epic is the go-ahead for this. Finishing the last work item in it isn't.
+
+1. **Check the work is finished.** List every work item in the epic. Each must be done or cancelled. If any isn't, name them and stop.
+2. **Check its Exit Criteria,** the same way as in Step 2. If one isn't met, ask before going on.
+3. **Set the fields:**
+
+   | Field | Value | Field ID on `rheanne-mcintosh.atlassian.net` |
+   |---|---|---|
+   | Start date | The earliest Actual Start Date of its work items | `customfield_10015` |
+   | Due date | The latest Actual End Date of its work items | `duedate` |
+   | Assignee | The user, if it is empty | `assignee` |
+   | Status | Done, last | A transition, not a field |
+
+   - **Leave Actual Start Date and Actual End Date empty.** On an epic, Start date and Due date are the ones used.
+   - Leave cancelled work items out when working out the dates. If a finished one has no dates, ask for them rather than guessing, and don't change that work item without a yes.
+   - **Keep a date that is already there.** If it disagrees with the work items, say so and ask.
+4. **Read the epic back,** then carry on from Step 6.
+
 ## Checklist before finishing
 
 - The work is in `main`, not only in a merged pull request.
 - Every tick was checked, and the user knows about anything still open.
 - The pull request has its assignee, its epic's label and no stray notes.
-- The dates come from the pull request or the user, in the user's time zone.
+- The dates come from the pull request or the user, in the user's time zone. An epic's come from its work items, and are its Start date and Due date.
 - The work item was read back, and no other work item was changed.
 - Archiving was offered only when nothing was left to do, and nothing was archived without a yes or deleted.
