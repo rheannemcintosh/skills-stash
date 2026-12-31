@@ -21,7 +21,7 @@ Finished Sub-tasks to copy the shape and tone from. Markdown here stands for the
 **Description:** Set up the `AA` space's work types to match _Calendar Cockpit_: Epic, Task, Coding Task, User Story, Product, Bug, Dependency Update and Sub-task.
 
 **Blockers:**
-* Waits for [AA-8](https://rheanne-mcintosh.atlassian.net/browse/AA-8), since the space has to exist first.
+* [AA-8](https://rheanne-mcintosh.atlassian.net/browse/AA-8) needs to be done first, because the space has to exist before its work types can be set.
 
 **Notes:**
 * N/A.
@@ -33,7 +33,7 @@ Finished Sub-tasks to copy the shape and tone from. Markdown here stands for the
 **Description:** Point the `AA` space at the same field configuration scheme as _Calendar Cockpit_, so its fields behave the same way.
 
 **Blockers:**
-* Waits for [AA-8](https://rheanne-mcintosh.atlassian.net/browse/AA-8), since the space has to exist first.
+* [AA-8](https://rheanne-mcintosh.atlassian.net/browse/AA-8) needs to be done first, because the space has to exist before it can be given a field scheme.
 
 **Notes:**
 * N/A.

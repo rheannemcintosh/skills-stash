@@ -77,7 +77,9 @@ One paragraph on **what happens instead**, with the exact error, status code, me
 
 ### Blockers
 
-A bullet list of what the fix is waiting for, linking other work items. If nothing, a single bullet: `N/A.`
+A bullet list of what the fix is waiting for, **each with the reason it blocks**, so anyone can tell when it no longer does: `[TT-12](…) needs to be merged first, because it adds the table this page reads from.` If nothing, a single bullet: `N/A.`
+
+When the blocker is another work item, link its key here and also add a _Jira_ link between the two (Step 6). The two must match. Anything else, such as waiting for a weekly pull request, stays as text only.
 
 ### Notes
 
@@ -105,8 +107,12 @@ A bullet list of anything useful that fits nowhere else: a known cause, a workar
 
    On any other site, look the fields up by name in the Bug type's create metadata first (`GET /rest/api/3/issue/createmeta/{space}/issuetypes/{id}`): IDs differ between sites. If Replication Steps, Expected Behaviour or Actual Behaviour isn't on the Bug screen, stop and tell the user the field needs adding in _Jira_ first. Don't fall back to putting them in the description.
 
-4. **Read it back** with those field IDs and check every field has content, the description is still one sentence, and the names are still in italics. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads REST API ADF, and connector HTML or markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists.
-5. Give the user the work item's key and link.
+4. **Link the blockers.** For each work item in Blockers, add a _Jira_ link of type `Blocks`, so this work item shows "is blocked by" the other. **The blocker is always the inward issue, and this work item the outward one:**
+   - _Atlassian_ connector: `executeWrite` with the operation `createJiraIssueLink` and the inputs `linkType: "Blocks"`, `inwardIssue: "<blocker>"`, `outwardIssue: "<this work item>"`.
+   - REST API: `POST /rest/api/3/issueLink` with `{ "type": { "name": "Blocks" }, "inwardIssue": { "key": "<blocker>" }, "outwardIssue": { "key": "<this work item>" } }`.
+
+5. **Read it back** with those field IDs and check every field has content, the description is still one sentence, and the names are still in italics. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads REST API ADF, and connector HTML or markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists. Read its links too (`getJiraIssue` with `view: "evidence"`, or the `issuelinks` field): the work items shown as "is blocked by" must be exactly the ones in Blockers. If one is missing, add it. If one is the wrong way round or shouldn't be there, tell the user, as the connector may not be able to remove it.
+6. Give the user the work item's key and link.
 
 Any tool that can call the Jira REST API works: an Atlassian MCP connector (`createJiraIssue`, `editJiraIssue`, `getJiraIssue`) or `POST /rest/api/3/issue` and `PUT /rest/api/3/issue/{key}` directly. If no Jira tool is available, give the user the draft and the JSON payload from `references/adf.md` instead.
 
@@ -119,5 +125,6 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - Expected Behaviour says what should be seen, with nothing about the fix.
 - Actual Behaviour quotes the error or failure exactly.
 - Blockers and Notes are filled in, with `N/A.` when empty.
+- Every blocker says why it blocks, and each one that is a work item is also linked as "is blocked by".
 - No Why, Definition of Done, Technical Decisions or acceptance criteria, and nothing from these fields in the description.
 - `scripts/check_work_item.py` passes on the draft and on the read-back.

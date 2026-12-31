@@ -51,7 +51,9 @@ Read the parent first: its Definition of Done and Technical Decisions say what t
 
 ### Blockers
 
-A bullet list of what this piece is waiting for. Sub-tasks under one parent often wait on each other: `Waits for [AA-8](…), since the space has to exist first.` If nothing, a single bullet: `N/A.`
+A bullet list of what this piece is waiting for, **each with the reason it blocks**, so anyone can tell when it no longer does: `[AA-8](…) needs to be done first, because the space has to exist before its work types can be set.` Sub-tasks under one parent often wait on each other. If nothing, a single bullet: `N/A.`
+
+When the blocker is another work item, link its key here and also add a _Jira_ link between the two (Step 6). The two must match. Anything else, such as waiting for a weekly pull request, stays as text only.
 
 ### Notes
 
@@ -76,8 +78,12 @@ A bullet list of anything useful that fits nowhere else. When the Sub-task is ne
 
    On any other site, look the fields up by name in the Sub-task type's create metadata first: IDs differ between sites.
 
-4. **Read it back** and check the parent is set, both fields have content, the description is still one sentence, and the names are still in italics. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads REST API ADF, and connector HTML or markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists.
-5. Give the user each work item's key and link.
+4. **Link the blockers.** For each work item in Blockers, add a _Jira_ link of type `Blocks`, so this work item shows "is blocked by" the other. **The blocker is always the inward issue, and this work item the outward one:**
+   - _Atlassian_ connector: `executeWrite` with the operation `createJiraIssueLink` and the inputs `linkType: "Blocks"`, `inwardIssue: "<blocker>"`, `outwardIssue: "<this work item>"`.
+   - REST API: `POST /rest/api/3/issueLink` with `{ "type": { "name": "Blocks" }, "inwardIssue": { "key": "<blocker>" }, "outwardIssue": { "key": "<this work item>" } }`.
+
+5. **Read it back** and check the parent is set, both fields have content, the description is still one sentence, and the names are still in italics. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads REST API ADF, and connector HTML or markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists. Read its links too (`getJiraIssue` with `view: "evidence"`, or the `issuelinks` field): the work items shown as "is blocked by" must be exactly the ones in Blockers. If one is missing, add it. If one is the wrong way round or shouldn't be there, tell the user, as the connector may not be able to remove it.
+6. Give the user each work item's key and link.
 
 Any tool that can call the Jira REST API works: an Atlassian MCP connector (`createJiraIssue`, `editJiraIssue`, `getJiraIssue`) or `POST /rest/api/3/issue` and `PUT /rest/api/3/issue/{key}` directly. If no Jira tool is available, give the user the draft and the JSON payload from `references/adf.md` instead.
 
@@ -87,6 +93,7 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - The summary is Title Case, starts with a verb, doesn't repeat the parent's context and has no full stop.
 - The description is one sentence, with the application name in italics.
 - Blockers and Notes are filled in, with `N/A.` when empty, and Blockers links any sibling it waits on.
+- Every blocker says why it blocks, and each one that is a work item is also linked as "is blocked by".
 - Why, Definition of Done and Technical Decisions are left empty.
 - Sibling Sub-tasks don't overlap, and together they cover the parent.
 - `scripts/check_work_item.py` passes on the draft and on the read-back.

@@ -58,7 +58,7 @@ These were written before the current table layout, so in _Jira_ their tables lo
 | **GIVEN** a sub-category belongs to another user<br><br>**WHEN** I try to see its history<br><br>**THEN** I can't see it. | * N/A. |
 
 **Blockers:**
-* CC-119 needs to be merged first.
+* [CC-119](https://rheanne-mcintosh.atlassian.net/browse/CC-119) needs to be merged first, because it records the changes this history shows.
 
 **Notes:**
 * N/A.
