@@ -316,10 +316,12 @@ The setup epic and its work items, in the order they are created. `scripts/rende
 
 **Definition of Done:**
 * The `{{KEY}}` space has one epic named `Dependabot Updates for {{YEAR}}`.
+* The epic's colour is `dark_grey`.
 
 **Technical Decisions:**
 * Create the epic by hand, because the `dependabot-jira` workflow is designed to find the year's epic and not to create it.
 * Name the epic exactly `Dependabot Updates for {{YEAR}}`, because the workflow only accepts an exact match.
+* Use `dark_grey`, because it is kept for _Dependabot_ epics, so they look the same in every space.
 
 **Blockers:**
 * N/A.

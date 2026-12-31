@@ -111,14 +111,30 @@ A bullet list of anything useful that fits nowhere else, such as the list of CVE
 
 - **Start date** and **Due date** are the planned dates until the Epic is finished. Set them only when the user gives them. The `finish-work-item` skill fills in any that are empty at the end, from the Epic's work items.
 - **Actual Start Date** and **Actual End Date** are left empty on an Epic, even when it is finished.
-- Leave the Epic's **colour** to _Jira_, unless the user asks for one.
 - An Epic has **no Why, Definition of Done or Technical Decisions**. Leave those fields empty.
 - Never change the Epic's **status**. The owner moves it themselves.
 
+### Colour
+
+Every new Epic gets a colour, so it is easy to pick out in the backlog and its pull request label can match. Set it by name in the "Issue colour" field.
+
+- **A `Dependabot Updates for YYYY` Epic is always `dark_grey`.** No other Epic is, so that colour always means _Dependabot_.
+- **Never use `grey`.**
+- **For any other Epic, pick one with the script.** Search the space for its Epics that aren't done (`project = CC AND issuetype = Epic AND statusCategory != Done`), read the colour of each, and pass them all in, repeats included. Leave out any that have no colour:
+
+  ```
+  python3 scripts/pick_colour.py purple dark_teal dark_teal
+  ```
+
+  It prints a random colour from the ones used least, so an unused colour always comes first. Don't choose one yourself, as that tends to give the same few each time.
+- **If the user asks for a colour, use that one.** If it is one of the greys, say what the rule is first.
+
+The `dark_` colours are the **lighter** ones on screen: `dark_purple` is lilac and `purple` is deep purple. If the user describes a colour by how it looks, check which one they mean.
+
 ## Step 6: Show the draft, then create it
 
-1. **Check the draft, then show it.** Write the draft as markdown laid out like `references/examples.md`, save it to a file and run `python3 scripts/check_work_item.py <draft>.md` from this skill's folder. It needs only _Python_ 3, with nothing to install. Fix everything it lists and run it again until it passes, then show the draft to the user: the summary, the description and each field as markdown. Wait for their go-ahead or changes.
-2. **Create the work item** with issue type `Epic` in the given space, with the summary, the description (markdown is fine) and any dates the user gave.
+1. **Check the draft, then show it.** Write the draft as markdown laid out like `references/examples.md`, save it to a file and run `python3 scripts/check_work_item.py <draft>.md` from this skill's folder. It needs only _Python_ 3, with nothing to install. Fix everything it lists and run it again until it passes, then show the draft to the user: the summary, the description, the colour and each field as markdown. Wait for their go-ahead or changes.
+2. **Create the work item** with issue type `Epic` in the given space, with the summary, the description (markdown is fine), the colour and any dates the user gave. The colour is just its name, such as `dark_teal`. If _Jira_ refuses it, create the Epic without it and go by the note under the table.
 3. **Fill the seven fields** on the new work item, each as its own ADF document (see `references/adf.md`). On the `rheanne-mcintosh.atlassian.net` site the field IDs are:
 
    | Field | ID |
@@ -132,15 +148,18 @@ A bullet list of anything useful that fits nowhere else, such as the list of CVE
    | Notes | `customfield_10124` |
    | Start date | `customfield_10015` |
    | Due date | `duedate` |
+   | Issue colour | `customfield_10017` |
 
    On any other site, look the fields up by name in the Epic type's create metadata first: IDs differ between sites.
+
+   **Check the colour saved.** _Jira_ gives a new Epic a colour of its own, and "Issue colour" may not be on the space's screens, so the one you sent can be refused or ignored. If it isn't the one chosen, set it in an edit and read it again. If that doesn't work either, choose it from the coloured square beside the Epic's summary in the browser, or ask the user to, and never report it as set when it isn't.
 
 4. **Link the blockers.** For each work item or Epic in Blockers, add a link of type `Blocks`, so the new Epic shows "is blocked by" the other one. The **blocker is the inward issue** and the **new Epic is the outward issue**:
 
    - with the Atlassian MCP connector, run `createJiraIssueLink` through `executeWrite`, with `linkType` as `Blocks`, `inwardIssue` as the blocker's key and `outwardIssue` as the new Epic's key;
    - with the REST API, send `POST /rest/api/3/issueLink` (see `references/adf.md`).
 
-5. **Read it back** with those field IDs and `issuelinks`, and check every field has content, the description is unchanged, and names and code are still marked. Check the links match Blockers: every work item named there appears as an `inwardIssue` on a `Blocks` link, which _Jira_ shows as "is blocked by", and no other work item does. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads REST API ADF, and connector HTML or markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists.
+5. **Read it back** with those field IDs and `issuelinks`, and check every field has content, the colour is the one chosen, the description is unchanged, and names and code are still marked. Check the links match Blockers: every work item named there appears as an `inwardIssue` on a `Blocks` link, which _Jira_ shows as "is blocked by", and no other work item does. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads REST API ADF, and connector HTML or markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists.
 6. Give the user the Epic's key and link. If they want the work items under it next, write each one with its own skill (`jira-user-story`, `jira-coding-task`, `jira-task`) with this Epic as the parent. If Scope has a `README` update, make sure one of them covers it: either its own Coding Task, done last, or the story that makes the `README` wrong, named in that story.
 
 Any tool that can call the Jira REST API works: an Atlassian MCP connector (`createJiraIssue`, `editJiraIssue`, `getJiraIssue`) or `POST /rest/api/3/issue` and `PUT /rest/api/3/issue/{key}` directly. If no Jira tool is available, give the user the draft and the JSON payload from `references/adf.md` instead.
@@ -157,5 +176,6 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - If the Epic makes the `README` wrong, updating it is in Scope and Exit Criteria, and in one of the work items if they were written too.
 - Blockers and Notes are filled in, with `N/A.` when empty.
 - Every blocker says why it blocks, and each one that is a work item or Epic has a matching "is blocked by" link.
+- It has a colour: `dark_grey` for a yearly _Dependabot_ Epic, and one from `scripts/pick_colour.py` for any other.
 - No Why, Definition of Done or Technical Decisions, and nothing from these sections in the description.
 - `scripts/check_work_item.py` passes on the draft and on the read-back.

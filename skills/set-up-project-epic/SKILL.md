@@ -51,7 +51,7 @@ Show the user the epic and the list of work items, with the full draft if they w
 
 Run the same command with `--json` to get each work item's `type`, `summary`, `description` and `fields`. Add `--item 1` for the epic, `--item 2` for the next, and so on, to take them one at a time.
 
-1. **Create the epic** first, and note its key.
+1. **Create the epic** first, and note its key. Give it a colour as the `jira-epic` skill's Colour section says, in the "Issue colour" field, `customfield_10017`, and check it saved. It is never `grey` or `dark_grey`.
 2. **Create each work item in order**, with the epic as its parent. The order is roughly the order the work is done in.
 3. **Fill in the fields**, using each value in `fields` exactly as printed. Each is a complete ADF document. With the REST API they can go in the create request. With an MCP connector, create the work item first, then set them in an edit.
 
@@ -65,7 +65,7 @@ If no Jira tool is available, give the user the draft and the JSON instead.
 
 ## Step 5: Check them
 
-Read every work item back. Each needs the right type, the epic as its parent, and content in every field that matches the draft. If the `jira-epic`, `jira-task` and `jira-coding-task` skills are installed, save each work item's JSON and run that type's `scripts/check_work_item.py` on it. Fix anything that differs.
+Read every work item back. Each needs the right type, the epic as its parent, and content in every field that matches the draft. The epic needs its colour. If the `jira-epic`, `jira-task` and `jira-coding-task` skills are installed, save each work item's JSON and run that type's `scripts/check_work_item.py` on it. Fix anything that differs.
 
 ## Step 6: Report back
 
@@ -86,6 +86,7 @@ Keep the table at the top of this file in step.
 ## Checklist before finishing
 
 - There is one setup epic in the space, and no duplicates under it.
+- The epic has a colour, which isn't either grey.
 - Every work item has the epic as its parent, and its wording came from the script.
 - Every field was read back and has content.
 - No status, date or assignee was set.
