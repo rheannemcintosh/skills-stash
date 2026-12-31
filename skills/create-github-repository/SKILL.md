@@ -1,6 +1,6 @@
 ---
 name: create-github-repository
-description: Create and fully set up a new GitHub repository for an app or project, from a blank start, the laravel-launchpad template or an existing local folder - then clone it, fill in its description, topics and home page sections, connect it to its Jira space, set up Dependabot work items and protect main where they apply. Use this skill whenever someone asks to create, add, start or set up a GitHub repository or repo, says "new repo for X", wants to start a new web app from the template, asks to put a local project on GitHub, asks to fill in a repository's details or connect one to Jira, or wants an existing repository brought into line with the others. Do not use it to create the Jira space (use create-jira-space), to write the README's content, or to deploy an app.
+description: Create and fully set up a new GitHub repository for an app or project, from a blank start, the laravel-launchpad template or an existing local folder - then clone it, fill in its description, topics and home page sections, clear out GitHub's default labels, connect it to its Jira space, set up Dependabot work items and protect main where they apply. Use this skill whenever someone asks to create, add, start or set up a GitHub repository or repo, says "new repo for X", wants to start a new web app from the template, asks to put a local project on GitHub, asks to fill in a repository's details or connect one to Jira, or wants an existing repository brought into line with the others. Do not use it to create the Jira space (use create-jira-space), to write the README's content, or to deploy an app.
 ---
 
 # Create a GitHub Repository
@@ -38,8 +38,9 @@ Draft these, then show them all to the user in one go and wait for a clear yes:
 - **Owner and name**, and the **starting point**.
 - **Visibility:** public unless the user says otherwise. Say that anyone can see a public repository. On a free GitHub plan, a private one can't protect `main`.
 - **Description:** 350 characters or fewer, saying what the app does for its user. Follow the product vision if there is one. For example: _"Skills Stash lets you write down how you like repeated work done once, as reusable AI skills, so it comes out the same way every time."_
-- **Website:** the live address, or none yet.
+- **Website:** only for a site anyone can open. Leave it empty on purpose when the site is behind a sign-in, such as Microsoft Easy Auth: visitors couldn't open it, and there is no reason to publish the address. `laravel-launchpad` apps are deployed behind Easy Auth, so they have none, even once they are live.
 - **Topics:** up to 20, covering what it's built with and, for anything that isn't a web app, what it's for. Use lowercase letters, numbers and hyphens. Only list tools it really uses.
+- **Labels:** GitHub's default labels, such as `bug` and `enhancement`, are deleted. Work is tracked in Jira, so they go unused and hide the useful ones. On an existing repository, list its labels first and say which would go.
 - **Local folder:** `~/GitHub Repositories/<name>`.
 
 Don't add a license unless the user asks for one.
@@ -54,11 +55,12 @@ Check the clone is on `main`, has its files and has nothing uncommitted.
 
 ## Step 4: Fill in the details
 
-1. Set the description, website and topics with `gh`.
+1. Set the description and topics with `gh`, and the website if one was agreed.
 2. Set the **home page sections** in the browser, as `gh` can't:
    - **Releases:** off, unless the project cuts releases.
    - **Packages:** on if it publishes a package or container image, as `laravel-launchpad` apps do. Otherwise off.
    - **Deployments:** off.
+3. **Delete GitHub's default labels** with `gh`, by exact name from the list in `references/github.md`. Never delete an epic's label, such as `TT-1 | Set Up Todo Tally`, one Dependabot adds, such as `dependencies` or `php`, or any other label that isn't on the list. On an existing repository, check each one first: if it is on an issue or pull request, open or closed, **ask before deleting it**, because that takes it off all of them.
 
 Leave every other setting at GitHub's default.
 
@@ -95,7 +97,8 @@ Ask first, and never replace protection that is already there.
 
 Read everything back rather than trusting that each step worked:
 
-- The name, visibility, description, website and topics match what was agreed.
+- The name, visibility, description, website and topics match what was agreed. An empty website is right when none was agreed, so don't report it as missing.
+- None of GitHub's default labels are left, apart from any the user chose to keep, and every other label is still there.
 - The home page shows only the right sections.
 - The local clone is on `main`, up to date, with nothing uncommitted.
 - The Jira app's repository list includes the new repository.
@@ -113,12 +116,14 @@ Then list what is left, and offer to do it:
 - **README:** the blank and template ones are placeholders. Use the `github-readme` skill if it is installed.
 - **First deploy**, for `laravel-launchpad` apps: `./deploy/bootstrap.sh`, which sets the app's name, tagline and icon, then creates everything in Azure. It costs money and needs the user's sign-ins, so never run it as part of this skill.
 - **Dependabot work items,** if Step 6 was left for the first deploy: the epic and the three secrets, once the deploy has set the space.
-- **Jira work items:** if the space has items for creating the repository, editing its details or connecting it to Jira, offer to move them to Done.
+- **Jira work items:** if the space has items for creating the repository, editing its details, clearing its default labels or connecting it to Jira, offer to move them to Done.
 
 ## Checklist before finishing
 
 - The user said yes to the details before anything was created.
 - The repository, its details and its clone match what was agreed.
+- The website is empty unless anyone can open the site.
+- Only GitHub's default labels were deleted, and none that was in use without a yes.
 - It is connected to Jira, or the user knows it isn't.
 - No secret was typed, read or published.
 - Nothing was merged, protected, deployed or added to Jira without a yes.
