@@ -14,9 +14,8 @@ The description is one sentence and can be sent as markdown, or as ADF with a si
 { "type": "doc", "version": 1, "content": [
   { "type": "bulletList", "content": [
     { "type": "listItem", "content": [ { "type": "paragraph", "content": [
-      { "type": "text", "text": "Waits for " },
       { "type": "text", "text": "AA-8", "marks": [ { "type": "link", "attrs": { "href": "https://rheanne-mcintosh.atlassian.net/browse/AA-8" } } ] },
-      { "type": "text", "text": ", since the space has to exist first." }
+      { "type": "text", "text": " needs to be done first, because the space has to exist before its work types can be set." }
     ] } ] }
   ] }
 ] }

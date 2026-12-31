@@ -111,7 +111,8 @@ Finished Tasks to copy the shape and tone from. Markdown here stands for the ADF
 * If anything is wrong, raise a Coding Task to fix the workflow rather than labelling the pull request by hand.
 
 **Blockers:**
-* Waits for [CC-84](https://rheanne-mcintosh.atlassian.net/browse/CC-84) to be merged and for Dependabot's next weekly pull request.
+* [CC-84](https://rheanne-mcintosh.atlassian.net/browse/CC-84) needs to be merged first, because it adds the label step being checked.
+* _Dependabot_'s next weekly pull request needs to be opened first, because the step only runs on one.
 
 **Notes:**
 * N/A.

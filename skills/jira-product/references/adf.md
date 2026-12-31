@@ -32,9 +32,8 @@ The description is one sentence and can be sent as markdown, or as ADF with a si
 { "type": "doc", "version": 1, "content": [
   { "type": "bulletList", "content": [
     { "type": "listItem", "content": [ { "type": "paragraph", "content": [
-      { "type": "text", "text": "Waits for " },
       { "type": "text", "text": "CC-10", "marks": [ { "type": "link", "attrs": { "href": "https://rheanne-mcintosh.atlassian.net/browse/CC-10" } } ] },
-      { "type": "text", "text": ", since the strategy builds on the vision." }
+      { "type": "text", "text": " needs to be merged first, because the strategy builds on the vision." }
     ] } ] }
   ] }
 ] }

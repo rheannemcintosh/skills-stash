@@ -106,7 +106,7 @@ Each story is **one paragraph** with a `hardBreak` between its three parts. Add 
   { "type": "bulletList", "content": [
     { "type": "listItem", "content": [ { "type": "paragraph", "content": [
       { "type": "text", "text": "CC-119", "marks": [ { "type": "link", "attrs": { "href": "https://rheanne-mcintosh.atlassian.net/browse/CC-119" } } ] },
-      { "type": "text", "text": " needs to be merged first." }
+      { "type": "text", "text": " needs to be merged first, because it records the changes this history shows." }
     ] } ] }
   ] }
 ] }
