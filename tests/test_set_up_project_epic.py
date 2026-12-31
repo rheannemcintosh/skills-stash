@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,7 +17,9 @@ EVERY_PROJECT = [
     ("Task", "Create the Todo Tally Jira Space"),
     ("Task", "Connect GitHub to the Todo Tally Jira Space"),
     ("Task", "Edit the Repository Details"),
+    ("Task", "Clear Out the Default GitHub Labels"),
     ("Coding Task", "Write the Todo Tally README"),
+    ("Task", "Create the Dependabot Epic for 2031"),
     ("Task", "Add the Jira Sign-In as Dependabot Secrets"),
 ]
 OTHER = [
@@ -56,7 +59,7 @@ class SetUpProjectEpic(unittest.TestCase):
     def test_each_kind_of_project_gets_its_work_items(self):
         for kind, extra in (("--web-app", WEB_APP), ("--other", OTHER)):
             with self.subTest(kind=kind):
-                found = [(i["type"], i["summary"]) for i in self.payloads(kind)]
+                found = [(i["type"], i["summary"]) for i in self.payloads(kind, "--year", "2031")]
                 self.assertEqual(found[0], extra[0], "the epic comes first")
                 self.assertCountEqual(found, EVERY_PROJECT + extra)
 
@@ -106,6 +109,41 @@ class SetUpProjectEpic(unittest.TestCase):
                     "Add the Jira Sign-In as Dependabot Secrets") + 1
                 self.assertIn(blocker, run(*DETAILS, kind, "--item", str(n)).stdout)
 
+    def test_the_dependabot_epic_comes_straight_before_the_sign_in(self):
+        """The workflow files updates once it can sign in, and doesn't create a missing epic."""
+        for kind in ("--web-app", "--other"):
+            with self.subTest(kind=kind):
+                summaries = [i["summary"] for i in self.payloads(kind, "--year", "2031")]
+                epic = summaries.index("Create the Dependabot Epic for 2031")
+                self.assertEqual(summaries[epic + 1], "Add the Jira Sign-In as Dependabot Secrets")
+
+    def test_the_labels_are_cleared_after_the_repository_details(self):
+        for kind in ("--web-app", "--other"):
+            with self.subTest(kind=kind):
+                summaries = [i["summary"] for i in self.payloads(kind)]
+                labels = summaries.index("Clear Out the Default GitHub Labels")
+                self.assertEqual(summaries[labels - 1], "Edit the Repository Details")
+
+    def test_the_epics_scope_covers_the_labels_and_the_dependabot_epic(self):
+        for kind in ("--web-app", "--other"):
+            with self.subTest(kind=kind):
+                epic = run(*DETAILS, kind, "--year", "2031", "--item", "1").stdout
+                scope = epic.split("**Scope:**")[1].split("**Out of Scope:**")[0]
+                self.assertIn("Clearing out the labels", scope)
+                self.assertIn("Creating the _Dependabot_ epic for 2031", scope)
+
+    def test_year(self):
+        # Read before and after, in case the year changes while the test runs.
+        years = {date.today().year}
+        draft = run(*DETAILS, "--other").stdout
+        years.add(date.today().year)
+        self.assertTrue(any(f"`Dependabot Updates for {year}`" in draft for year in years))
+
+        chosen = run(*DETAILS, "--other", "--year", "2031").stdout
+        self.assertIn("`Dependabot Updates for 2031`", chosen)
+        for year in years:
+            self.assertNotIn(str(year), chosen)
+
     def test_repository_name(self):
         self.assertIn("`todo-tally`", run(*DETAILS, "--other").stdout)
         renamed = run(*DETAILS, "--other", "--repo", "tally").stdout
@@ -124,6 +162,8 @@ class SetUpProjectEpic(unittest.TestCase):
             ["--name", "Todo Tally", "--key", "TT"],
             [*DETAILS, "--web-app", "--repo", "Todo_Tally"],
             [*DETAILS, "--other", "--item", "0"],
+            [*DETAILS, "--other", "--year", "31"],
+            [*DETAILS, "--other", "--year", "next"],
         ):
             with self.subTest(args=args):
                 self.assertEqual(run(*args).returncode, 2)
