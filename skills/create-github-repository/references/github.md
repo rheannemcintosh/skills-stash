@@ -73,7 +73,9 @@ git -C ~/"GitHub Repositories/<name>" log --oneline -3
 gh repo edit <owner>/<name> --description '<description>' --add-topic <topic>,<topic>
 ```
 
-Add `--homepage '<address>'` if there is one. On an existing repository, `--add-topic` keeps the old topics, so use `--remove-topic` for any that no longer fit.
+Add `--homepage '<address>'` only for a site anyone can open. If the site is behind a sign-in, such as Microsoft Easy Auth, leave it out, as for every `laravel-launchpad` app. To clear an address that shouldn't be there, use `--homepage ''`.
+
+On an existing repository, `--add-topic` keeps the old topics, so use `--remove-topic` for any that no longer fit.
 
 **Home page sections**, in the browser, signed in as the owner:
 
@@ -83,6 +85,47 @@ Add `--homepage '<address>'` if there is one. On an existing repository, `--add-
 4. Select **Save changes**.
 
 If the browser isn't signed in, ask the user to sign in. Never enter their password.
+
+### Default labels
+
+GitHub adds these ten to a new repository, as listed in [its documentation](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels#about-default-labels): `accessibility`, `bug`, `documentation`, `duplicate`, `enhancement`, `good first issue`, `help wanted`, `invalid`, `question` and `wontfix`.
+
+1. **List what is there.** `gh` shows only 30 labels unless you raise the limit:
+
+   ```bash
+   gh label list --repo <owner>/<name> --limit 1000 --json name,isDefault --jq '.[] | "\(.isDefault)\t\(.name)"'
+   ```
+
+   GitHub's own start with `true`. Only the ten names above can go. Epic labels, such as `TT-1 | Set Up Todo Tally`, and the ones Dependabot adds, such as `dependencies`, `php`, `javascript` and `github_actions`, always stay. If GitHub has added a new default, tell the user rather than deleting it.
+
+2. **On an existing repository, see where each one is used.** This only reads. It prints the issues and pull requests that have each label, open or closed:
+
+   ```bash
+   for label in "accessibility" "bug" "documentation" "duplicate" "enhancement" "good first issue" "help wanted" "invalid" "question" "wontfix"; do
+     echo "== $label"
+     gh issue list --repo <owner>/<name> --state all --label "$label"
+     gh pr list --repo <owner>/<name> --state all --label "$label"
+   done
+   ```
+
+   If a label has anything under it, ask before deleting it. Deleting a label takes it off every issue and pull request, and adding it again doesn't put it back on them.
+
+3. **Delete them one at a time,** leaving out any that aren't there or that the user wants to keep:
+
+   ```bash
+   gh label delete "accessibility" --repo <owner>/<name> --yes
+   gh label delete "bug" --repo <owner>/<name> --yes
+   gh label delete "documentation" --repo <owner>/<name> --yes
+   gh label delete "duplicate" --repo <owner>/<name> --yes
+   gh label delete "enhancement" --repo <owner>/<name> --yes
+   gh label delete "good first issue" --repo <owner>/<name> --yes
+   gh label delete "help wanted" --repo <owner>/<name> --yes
+   gh label delete "invalid" --repo <owner>/<name> --yes
+   gh label delete "question" --repo <owner>/<name> --yes
+   gh label delete "wontfix" --repo <owner>/<name> --yes
+   ```
+
+   `--yes` skips `gh`'s own question, so only run this once the user has agreed.
 
 ## Connect to Jira
 
@@ -194,9 +237,12 @@ JSON
 
 ```bash
 gh repo view <owner>/<name> --json name,visibility,description,homepageUrl,repositoryTopics,defaultBranchRef,templateRepository,url
+gh label list --repo <owner>/<name> --limit 1000
 gh api repos/<owner>/<name>/contents/.github/workflows/dependabot-jira.yml -H 'Accept: application/vnd.github.raw' | grep -E 'JIRA_(PROJECT|SITE_URL):'
 gh secret list --app dependabot --repo <owner>/<name>
 gh api repos/<owner>/<name>/branches/main/protection --jq '.required_status_checks.contexts'
 ```
+
+An empty `homepageUrl` is right when no website was agreed.
 
 Reload the repository's page to check the home page sections, and the Jira app's **Configure** page to check its access.
