@@ -3,7 +3,7 @@
 The setup epic and its work items, in the order they are created. `scripts/render_epic.py` fills this in, so edit the wording here and nowhere else.
 
 - Each `## <Type>: <title>` heading starts a work item. The first one is the epic, and the rest go under it.
-- `{{NAME}}`, `{{KEY}}` and `{{REPO}}` are filled in for each project.
+- `{{NAME}}`, `{{KEY}}` and `{{REPO}}` are filled in for each project. `{{YEAR}}` is the current year, unless another is given.
 - A heading or line starting with `[web-app]` is only used for web applications started from `laravel-launchpad`. One starting with `[other]` is only used for everything else.
 
 ## Epic: Setup
@@ -26,10 +26,12 @@ The setup epic and its work items, in the order they are created. `scripts/rende
 [other] * Creating the `{{REPO}}` _GitHub_ repository and cloning it.
 * Connecting the repository to the _Jira_ space.
 * Filling in the repository's description, topics and home page sections.
+* Clearing out the labels _GitHub_ adds to every new repository.
 * Writing a `README` that tells _{{NAME}}_'s own story.
 [web-app] * Setting the name, tagline and icon, and deploying the app to _Azure_ with deploys on merge.
 [web-app] * Filing the repository's _Dependabot_ updates in the `{{KEY}}` space.
 [other] * Setting up _Dependabot_, and filing its updates in the `{{KEY}}` space.
+* Creating the _Dependabot_ epic for {{YEAR}}, for those updates to sit under.
 
 **Out of Scope:**
 [web-app] * Any features beyond what the template provides, which get their own epics.
@@ -172,6 +174,29 @@ The setup epic and its work items, in the order they are created. `scripts/rende
 **Notes:**
 * N/A.
 
+## Task: Default labels
+
+**Summary:** Clear Out the Default GitHub Labels
+
+**Description:** Remove the labels _GitHub_ adds to every new repository from `{{REPO}}`, so only the ones _{{NAME}}_ uses are left.
+
+**Why:** A new repository starts with a set of general labels, such as `bug` and `enhancement`, that _{{NAME}}_ doesn't use, because its work is tracked in _Jira_. Clearing them out leaves a short list where every label means something, so it is quick to pick the right one for a pull request.
+
+**Definition of Done:**
+* None of _GitHub_'s default labels, such as `bug`, `enhancement` and `good first issue`, are on the `{{REPO}}` repository.
+* Any epic labels, which start with the epic's key, such as `{{KEY}}-1`, are still there and still on their pull requests.
+* Any labels _Dependabot_ has added, such as `dependencies` and one for each language, are still there.
+
+**Technical Decisions:**
+* Keep one label per epic, because every pull request is labelled with the epic it belongs to.
+* Keep the labels _Dependabot_ adds, because the `dependabot-jira` workflow copies the language ones onto each Dependency Update.
+
+**Blockers:**
+* N/A.
+
+**Notes:**
+* N/A.
+
 ## [web-app] Coding Task: README for a web application
 
 **Summary:** Write the {{NAME}} README
@@ -274,6 +299,27 @@ The setup epic and its work items, in the order they are created. `scripts/rende
 * Group the updates into one weekly pull request for each ecosystem, so there are few to review.
 * Keep `JIRA_UPDATES_FIELD` as `customfield_10156`, because the Updates field is shared across the site.
 * Set `JIRA_SITE_URL` in the workflow for the summary link, because with a scoped token `JIRA_BASE_URL` is the `api.atlassian.com` gateway, which can't open work items in a browser.
+
+**Blockers:**
+* N/A.
+
+**Notes:**
+* N/A.
+
+## Task: Dependabot epic
+
+**Summary:** Create the Dependabot Epic for {{YEAR}}
+
+**Description:** Create the `Dependabot Updates for {{YEAR}}` epic in the `{{KEY}}` space, so _{{NAME}}_'s Dependency Updates have an epic to sit under.
+
+**Why:** The workflow that files _Dependabot_ updates in _Jira_ looks for an epic named after the current year, but doesn't create one. Without it, each update is still filed, but on its own with no epic, and its pull request has no epic label, so the year's upkeep can't be seen in one place.
+
+**Definition of Done:**
+* The `{{KEY}}` space has one epic named `Dependabot Updates for {{YEAR}}`.
+
+**Technical Decisions:**
+* Create the epic by hand, because the `dependabot-jira` workflow is designed to find the year's epic and not to create it.
+* Name the epic exactly `Dependabot Updates for {{YEAR}}`, because the workflow only accepts an exact match.
 
 **Blockers:**
 * N/A.

@@ -3,12 +3,13 @@
 
 Usage:
     python3 scripts/render_epic.py --name "Todo Tally" --key TT [--repo todo-tally]
-        (--web-app | --other) [--json] [--item N] [--field ID=NAME]
+        (--web-app | --other) [--year YYYY] [--json] [--item N] [--field ID=NAME]
 
 Prints the epic and its work items as a markdown draft to show the user. With
 --json, prints them ready to create instead: each has its `type`, `summary`,
 `description` (markdown) and `fields`, a map of Jira field ID to ADF document.
---item prints one work item only, counting from 1 (the epic).
+--item prints one work item only, counting from 1 (the epic). --year is the year
+of the Dependabot epic, which is the current year unless given.
 
 The wording is all in `references/template.md`. Needs only Python 3.
 """
@@ -17,6 +18,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "references" / "template.md"
@@ -41,7 +43,7 @@ ONLY_FOR = re.compile(r"^(## )?\[(web-app|other)\] ")
 MARKED = re.compile(r"`([^`]+)`|(?<!\w)_([^_`]+)_(?!\w)")
 
 
-def render(name, key, repo, web_app, template=None):
+def render(name, key, repo, web_app, year, template=None):
     """The draft for one project: a list of {type, title, fields: {name: text}}.
 
     A field's value is a string for a paragraph and a list for bullets.
@@ -69,7 +71,8 @@ def render(name, key, repo, web_app, template=None):
         if item is None or skip or not line.strip():
             continue
 
-        for placeholder, value in (("NAME", name), ("KEY", key), ("REPO", repo)):
+        for placeholder, value in (("NAME", name), ("KEY", key), ("REPO", repo),
+                                   ("YEAR", year)):
             line = line.replace("{{" + placeholder + "}}", value)
         if "{{" in line:
             raise ValueError(f"Unknown placeholder in the template: {line}")
@@ -142,6 +145,8 @@ def main(argv=None):
     kind = parser.add_mutually_exclusive_group(required=True)
     kind.add_argument("--web-app", action="store_true", help="a web application from laravel-launchpad")
     kind.add_argument("--other", action="store_true", help="any other repository")
+    parser.add_argument("--year", default=str(date.today().year), metavar="YYYY",
+                        help="the year of the Dependabot epic (default: the current year)")
     parser.add_argument("--json", action="store_true", help="print the work items ready to create")
     parser.add_argument("--item", type=int, metavar="N", help="print only the Nth work item (1 is the epic)")
     parser.add_argument("--field", action="append", default=[], metavar="ID=NAME",
@@ -159,6 +164,9 @@ def main(argv=None):
     if not re.fullmatch(r"[A-Za-z0-9._-]+", repo):
         parser.error(f"--repo can't be {repo!r}.")
 
+    if not re.fullmatch(r"[0-9]{4}", args.year):
+        parser.error(f"--year must be four digits, such as 2026, not {args.year!r}.")
+
     field_ids = {}
     for pair in args.field:
         field_id, _, field = pair.partition("=")
@@ -166,7 +174,7 @@ def main(argv=None):
             parser.error(f"--field: no field called {field!r}.")
         field_ids[field] = field_id
 
-    items = render(name, args.key, repo, args.web_app)
+    items = render(name, args.key, repo, args.web_app, args.year)
     if args.item is not None:
         if not 1 <= args.item <= len(items):
             parser.error(f"--item must be between 1 and {len(items)}.")
