@@ -113,7 +113,7 @@ The matching _Jira_ link is a separate request, sent once the Epic exists: `POST
 
 ## Full create payload (REST API)
 
-When creating with `POST /rest/api/3/issue`, all fields can go in one request. With an MCP connector, create the work item first and then set the custom fields in an edit. Leave out `customfield_10015` and `duedate` unless the user gave dates.
+When creating with `POST /rest/api/3/issue`, all fields can go in one request. With an MCP connector, create the work item first and then set the custom fields in an edit. Leave out `customfield_10015` and `duedate` unless the user gave dates. `customfield_10017` is the Epic's colour, sent as plain text.
 
 ```json
 {
@@ -130,6 +130,7 @@ When creating with `POST /rest/api/3/issue`, all fields can go in one request. W
     ] },
     "customfield_10015": "2026-10-24",
     "duedate": "2026-10-27",
+    "customfield_10017": "dark_teal",
     "customfield_10114": { "type": "doc", "version": 1, "content": [ "…Goal…" ] },
     "customfield_10115": { "type": "doc", "version": 1, "content": [ "…Value…" ] },
     "customfield_10116": { "type": "doc", "version": 1, "content": [ "…Scope…" ] },

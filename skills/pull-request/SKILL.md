@@ -162,17 +162,17 @@ gh pr create --base main --head <branch> --title "TT-12 | Work Item Summary" --b
 
 | Jira colour | Label colour | | Jira colour | Label colour |
 |---|---|---|---|---|
-| `purple` | `8777D9` ~ | | `dark_purple` | `C97CF4` |
-| `blue` | `2684FF` ~ | | `dark_blue` | `0052CC` ~ |
-| `green` | `0E8A16` | | `dark_green` | `006644` ~ |
-| `teal` | `1F6A83` | | `dark_teal` | `00A3BF` ~ |
-| `yellow` | `FFC400` ~ | | `dark_yellow` | `FF991F` ~ |
-| `orange` | `FF7452` ~ | | `dark_orange` | `DD350D` ~ |
-| `grey` | `6B778C` ~ | | `dark_grey` | `97999F` |
+| `purple` | `813EA5` | | `dark_purple` | `C97CF4` |
+| `blue` | `1458BC` | | `dark_blue` | `659DF1` |
+| `green` | `206E4E` | | `dark_green` | `4CCE97` |
+| `teal` | `1F6A83` | | `dark_teal` | `6CC3E0` |
+| `yellow` | `7F5F01` | | `dark_yellow` | `FCA702` |
+| `orange` | `AE2E24` | | `dark_orange` | `F87168` |
+| `grey` | `64666C` | | `dark_grey` | `97999F` |
 
-Those marked `~` are approximations. The rest are confirmed, even where the `dark_` one is the lighter of the two.
+These are the colours _Jira_ shows on screen. **The `dark_` ones are the lighter of each pair,** so go by the name and not by how it looks.
 
-If the epic has no colour, the field can't be read or the name isn't in the table, use `0E8A16` and tell the user, rather than holding up the pull request or guessing the epic's colour.
+If the epic has no colour, the field can't be read or the name isn't in the table, use `206E4E` and tell the user, rather than holding up the pull request or guessing the epic's colour.
 
 Use `--body-file`, as quoting a long description on the command line breaks code marks. If the repository's default branch isn't `main`, use that.
 
