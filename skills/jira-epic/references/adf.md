@@ -82,6 +82,29 @@ A `bulletList` can sit inside a `listItem`, after its paragraph, as in the CVE l
 { "type": "text", "text": "CC-64", "marks": [ { "type": "link", "attrs": { "href": "https://rheanne-mcintosh.atlassian.net/browse/CC-64" } } ] }
 ```
 
+## Blocker with its reason
+
+```json
+{ "type": "doc", "version": 1, "content": [
+  { "type": "bulletList", "content": [
+    { "type": "listItem", "content": [ { "type": "paragraph", "content": [
+      { "type": "text", "text": "CC-15", "marks": [ { "type": "link", "attrs": { "href": "https://rheanne-mcintosh.atlassian.net/browse/CC-15" } } ] },
+      { "type": "text", "text": " needs to be done first, because it adds the category colours the blocks use." }
+    ] } ] }
+  ] }
+] }
+```
+
+The matching _Jira_ link is a separate request, sent once the Epic exists: `POST /rest/api/3/issueLink`. The inward issue blocks the outward one, so here CC-67 is the new Epic and shows "is blocked by CC-15".
+
+```json
+{
+  "type": { "name": "Blocks" },
+  "inwardIssue": { "key": "CC-15" },
+  "outwardIssue": { "key": "CC-67" }
+}
+```
+
 ## Marks
 
 - Italics for application and product names: `{ "type": "em" }`

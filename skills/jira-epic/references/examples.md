@@ -1,6 +1,6 @@
 # Example Epics
 
-Finished Epics to copy the shape and tone from. Markdown here stands for the ADF in each field.
+Finished Epics to copy the shape and tone from. Markdown here stands for the ADF in each field. The `README` lines in CC-15 and CC-67 were added afterwards, to show how that update is planned.
 
 ## New feature area: CC-15
 
@@ -22,6 +22,7 @@ Finished Epics to copy the shape and tone from. Markdown here stands for the ADF
 * Editing the name and colour of a category, and the emoji and name of a sub-category.
 * Deleting categories and sub-categories without deleting any calendar items.
 * Showing each calendar item's category colour and name, and its sub-category emoji and name, in the calendar items list.
+* Updating the `README` to describe categories and sub-categories.
 
 **Out of Scope:**
 * Giving a calendar item a category without a sub-category. A category needs at least one sub-category before calendar items can use it.
@@ -38,6 +39,7 @@ Finished Epics to copy the shape and tone from. Markdown here stands for the ADF
 * A signed-in user can create a category and a sub-category, create a calendar item with that sub-category, and see the category's colour and the sub-category's emoji on that item in the list.
 * Users only ever see and use their own categories and sub-categories.
 * Deleting a category or a sub-category never deletes a calendar item.
+* The `README` describes categories and sub-categories.
 
 **Blockers:**
 * N/A.
@@ -63,6 +65,7 @@ Finished Epics to copy the shape and tone from. Markdown here stands for the ADF
 * Blocks coloured by category, with no titles.
 * Seeing a block's details by hovering over it, tapping it or moving focus to it.
 * Moving to the previous or next day, week or month, and back to today.
+* Updating the `README` to describe the daily, weekly and monthly views.
 
 **Out of Scope:**
 * Changing the calendar items list.
@@ -77,6 +80,7 @@ Finished Epics to copy the shape and tone from. Markdown here stands for the ADF
 * In the daily and weekly views, every block starts and ends at its calendar item's exact minute, however short the item is.
 * Each day in the monthly view shows its calendar items as blocks in start order.
 * Every block's title, time, time type, sub-category and location can be seen without leaving the view.
+* The `README` describes the daily, weekly and monthly views.
 
 **Blockers:**
 * N/A.
