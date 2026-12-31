@@ -73,6 +73,8 @@ A bullet list of **what the Epic covers**, one piece per bullet, written as a no
 
 Each bullet roughly matches a work item, or a clear part of one. Include the rules that shape the work where they matter ("Choosing one is optional, so a calendar item can still be left uncategorised."). Keep it at the level of what is delivered, not how it is built: file names, libraries and classes belong in the Coding Tasks.
 
+**Plan the `README` update from the start.** When the Epic changes what people can do, how the project works or how it is set up, add a bullet for it, such as `` Updating the `README` to describe categories and sub-categories. `` Otherwise every work item can be finished while the `README` still describes the old app. Leave it out if the project has no `README`, or the Epic changes nothing it says, as with a security patch.
+
 ### Out of Scope
 
 A bullet list of what the Epic **deliberately does not cover**, in the same style as Scope. Give the reason when it isn't obvious, or say where it goes instead:
@@ -91,12 +93,15 @@ A bullet list of **end states that can be checked as true or false** before the 
 - the outcome, checked end to end: `A signed-in user can create a category and a sub-category, create a calendar item with that sub-category, and see the category's colour and the sub-category's emoji on that item in the list.`
 - what must not change or break: `The list looks the same as it does today.`, `Deleting a category or a sub-category never deletes a calendar item.`
 - for technical work, what each environment reports: `The live server, the automated tests and local development all report _PHP_ 8.4.28 or later.`
+- when Scope has a `README` update, what it now says: `` The `README` describes categories and sub-categories. ``
 
 Exit Criteria check the whole Epic, not each work item: leave per-item detail to the work items' own criteria.
 
 ### Blockers
 
-A bullet list of what the Epic is waiting for, linking other work items or Epics: `[CC-15](…) needs to be done first.` If nothing, a single bullet: `N/A.`
+A bullet list of what the Epic is waiting for, linking other work items or Epics. **Every blocker says why it blocks:** `[CC-15](…) needs to be done first, because it adds the category colours the blocks use.` If you don't know the reason, ask. If nothing is in the way, a single bullet: `N/A.`
+
+A blocker that is another work item or Epic also gets a _Jira_ link once the Epic exists (Step 6), so the two show as connected. Anything else, such as waiting for an account to be approved, stays as text only.
 
 ### Notes
 
@@ -130,8 +135,13 @@ A bullet list of anything useful that fits nowhere else, such as the list of CVE
 
    On any other site, look the fields up by name in the Epic type's create metadata first: IDs differ between sites.
 
-4. **Read it back** with those field IDs and check every field has content, the description is unchanged, and names and code are still marked. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads REST API ADF, and connector HTML or markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists.
-5. Give the user the Epic's key and link. If they want the work items under it next, write each one with its own skill (`jira-user-story`, `jira-coding-task`, `jira-task`) with this Epic as the parent.
+4. **Link the blockers.** For each work item or Epic in Blockers, add a link of type `Blocks`, so the new Epic shows "is blocked by" the other one. The **blocker is the inward issue** and the **new Epic is the outward issue**:
+
+   - with the Atlassian MCP connector, run `createJiraIssueLink` through `executeWrite`, with `linkType` as `Blocks`, `inwardIssue` as the blocker's key and `outwardIssue` as the new Epic's key;
+   - with the REST API, send `POST /rest/api/3/issueLink` (see `references/adf.md`).
+
+5. **Read it back** with those field IDs and `issuelinks`, and check every field has content, the description is unchanged, and names and code are still marked. Check the links match Blockers: every work item named there appears as an `inwardIssue` on a `Blocks` link, which _Jira_ shows as "is blocked by", and no other work item does. Fix anything that didn't save. Then save the work item's JSON, as the Jira tool returned it, and run `python3 scripts/check_work_item.py <work-item>.json` on it. It reads REST API ADF, and connector HTML or markdown. On a site other than `rheanne-mcintosh.atlassian.net`, pass `--field <id>=<name>` for each field ID that differs. Fix anything it lists.
+6. Give the user the Epic's key and link. If they want the work items under it next, write each one with its own skill (`jira-user-story`, `jira-coding-task`, `jira-task`) with this Epic as the parent. If Scope has a `README` update, make sure one of them covers it: either its own Coding Task, done last, or the story that makes the `README` wrong, named in that story.
 
 Any tool that can call the Jira REST API works: an Atlassian MCP connector (`createJiraIssue`, `editJiraIssue`, `getJiraIssue`) or `POST /rest/api/3/issue` and `PUT /rest/api/3/issue/{key}` directly. If no Jira tool is available, give the user the draft and the JSON payload from `references/adf.md` instead.
 
@@ -144,6 +154,8 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - Value is one paragraph, readable without coding knowledge, never "I" or "me".
 - Scope and Out of Scope are bullet lists of phrases ending in full stops, with reasons given for what is left out.
 - Every Exit Criterion is a checkable end state for the whole Epic.
+- If the Epic makes the `README` wrong, updating it is in Scope and Exit Criteria, and in one of the work items if they were written too.
 - Blockers and Notes are filled in, with `N/A.` when empty.
+- Every blocker says why it blocks, and each one that is a work item or Epic has a matching "is blocked by" link.
 - No Why, Definition of Done or Technical Decisions, and nothing from these sections in the description.
 - `scripts/check_work_item.py` passes on the draft and on the read-back.
