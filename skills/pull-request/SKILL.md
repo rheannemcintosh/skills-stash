@@ -148,9 +148,31 @@ gh pr create --base main --head <branch> --title "TT-12 | Work Item Summary" --b
 
 **Label it with the work item's epic,** as `<EPIC KEY> | <epic summary>`:
 
-- Look for the label first with `gh label list --search "TT-1"`, and use the one that is there even if its wording differs a little.
-- If there is none, create it with `gh label create "TT-1 | Epic Summary" --description "Epic TT-1" --color 0E8A16`. A label can be at most 50 characters, so shorten a long summary at a natural point.
+- Look for the label first with `gh label list --search "TT-1"`, and use the one that is there even if its wording or colour differs a little. Leave its colour alone unless the user asks for it to be changed.
+- If there is none, create it in the epic's own colour, so the two are easy to match by eye. For an epic that is `teal` in _Jira_:
+
+  ```
+  gh label create "TT-1 | Epic Summary" --description "Epic TT-1" --color 1F6A83
+  ```
+
+  A label can be at most 50 characters, so shorten a long summary at a natural point.
 - If the work item has no epic, ask which one it belongs to. If it really has none, leave the label off.
+
+**For a new label's colour,** read the epic's "Issue colour" field in _Jira_, which is `customfield_10017` on `rheanne-mcintosh.atlassian.net`. It holds a name, so look up the colour to use:
+
+| Jira colour | Label colour | | Jira colour | Label colour |
+|---|---|---|---|---|
+| `purple` | `8777D9` ~ | | `dark_purple` | `C97CF4` |
+| `blue` | `2684FF` ~ | | `dark_blue` | `0052CC` ~ |
+| `green` | `0E8A16` | | `dark_green` | `006644` ~ |
+| `teal` | `1F6A83` | | `dark_teal` | `00A3BF` ~ |
+| `yellow` | `FFC400` ~ | | `dark_yellow` | `FF991F` ~ |
+| `orange` | `FF7452` ~ | | `dark_orange` | `DD350D` ~ |
+| `grey` | `6B778C` ~ | | `dark_grey` | `97999F` |
+
+Those marked `~` are approximations. The rest are confirmed, even where the `dark_` one is the lighter of the two.
+
+If the epic has no colour, the field can't be read or the name isn't in the table, use `0E8A16` and tell the user, rather than holding up the pull request or guessing the epic's colour.
 
 Use `--body-file`, as quoting a long description on the command line breaks code marks. If the repository's default branch isn't `main`, use that.
 
@@ -186,7 +208,7 @@ Give the user the link, one or two sentences on what it does, and anything left 
 - Every item was checked. Every tick was seen to be true, and anything unticked can't be checked yet and is explained.
 - Testing is numbered steps a reviewer can follow, and claims nothing that wasn't run.
 - Notes names the coding agent and nothing else, and there is no other credit or footer.
-- It is assigned to the user and has its epic's label.
+- It is assigned to the user and has its epic's label. A new label has the epic's _Jira_ colour, and one that was already there kept its own.
 - Nothing private is in the title, description or diff.
 - `scripts/check_pull_request.py` passes on the draft and on the read-back.
 - There is one pull request for the branch, and it hasn't been merged.
