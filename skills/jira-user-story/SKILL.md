@@ -116,7 +116,9 @@ When the blocker is another work item, link its key here and also add a _Jira_ l
 
 ### Notes
 
-A bullet list of anything useful that fits nowhere else, such as later stories that build on this one (`_Jev_ uses the description when suggesting a sub-category in CC-127…`). Otherwise a single bullet: `N/A.`
+A bullet list of anything useful that fits nowhere else, such as a link to where an idea or a figure came from. Otherwise a single bullet: `N/A.`
+
+**Never use Notes for related work**, such as what this follows, what it builds on or what comes next. It doesn't help anyone do the work. Something that has to be finished first goes in Blockers, and only there. Leave the rest out.
 
 ### Leave these alone
 
@@ -162,5 +164,6 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - The criteria cover more than the happy path.
 - Nothing technical in any field, and no Definition of Done or Technical Decisions.
 - Blockers and Notes are filled in, with `N/A.` when empty.
+- Notes doesn't mention earlier, later or related work.
 - Every blocker says why it blocks, and each one that is a work item is also linked as "is blocked by".
 - `scripts/check_work_item.py` passes on the draft and on the read-back, with nothing it can't tell.

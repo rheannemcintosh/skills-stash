@@ -88,6 +88,8 @@ When the blocker is another work item, link its key here and also add a _Jira_ l
 
 A bullet list of anything useful that fits nowhere else, such as a link to the parent epic's list of CVEs. When the Coding Task is new this is usually a single bullet: `N/A.`
 
+**Never use Notes for related work**, such as what this follows, what it builds on or what comes next. It doesn't help anyone do the work. Something that has to be finished first goes in Blockers, and only there. Leave the rest out.
+
 ### Leave these alone
 
 - **Actual Start Date** and **Actual End Date** are filled in when the work is done (the day the pull request is opened and the day it is merged), not when the Coding Task is created.
@@ -127,6 +129,7 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - Every Definition of Done bullet is a checkable end state, tests included where the work has behaviour, and none repeats a Technical Decision.
 - Every Technical Decision gives its reason, with code names in code marks.
 - Blockers and Notes are filled in, with `N/A.` when empty.
+- Notes doesn't mention earlier, later or related work.
 - Every blocker says why it blocks, and each one that is a work item is also linked as "is blocked by".
 - Nothing from these sections is in the description.
 - `scripts/check_work_item.py` passes on the draft and on the read-back.
