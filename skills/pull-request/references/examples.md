@@ -119,8 +119,7 @@ Adds the problem statement for _Todo Tally_: people finish plenty in a day but c
 
 ## Testing
 
-1. Open `product/problem.md` and check it shows correctly on _GitHub_.
-2. Read it and check it covers each point above without naming a solution.
+1. Check the problem statement covers each point above without naming a solution.
 
 ## Notes
 

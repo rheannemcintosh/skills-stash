@@ -112,6 +112,9 @@ Numbered steps **the reviewer can follow** to see it working:
 - Then the steps to try it by hand, each saying what to do and what to check.
 - Include failure cases, not only the case that works.
 - Mark steps that can only be done after merging or deploying.
+- **Never send the reviewer to a file on the branch,** such as "Open the `README` on this branch", with or without a link. _GitHub_ already shows the changed files in the pull request, and the link goes out of date once the branch moves on or is removed.
+
+When the change is only to a document, such as a `README`, write steps for what reading it can't show, such as running a command it gives or following a link it adds. If there is nothing like that, one step saying what to check for in the text is enough.
 
 Only say something was tested if it was. If a test fails or couldn't be run, say so here.
 
@@ -206,7 +209,7 @@ Give the user the link, one or two sentences on what it does, and anything left 
 - Work says what changed in plain words, and there is a Why only if it was needed.
 - The checklist has the right heading for the type and every criterion, in the work item's wording.
 - Every item was checked. Every tick was seen to be true, and anything unticked can't be checked yet and is explained.
-- Testing is numbered steps a reviewer can follow, and claims nothing that wasn't run.
+- Testing is numbered steps a reviewer can follow, claims nothing that wasn't run, and never points to a file on the branch.
 - Notes names the coding agent and nothing else, and there is no other credit or footer.
 - It is assigned to the user and has its epic's label. A new label has the epic's _Jira_ colour, and one that was already there kept its own.
 - Nothing private is in the title, description or diff.
