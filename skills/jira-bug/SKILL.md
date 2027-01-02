@@ -85,6 +85,8 @@ When the blocker is another work item, link its key here and also add a _Jira_ l
 
 A bullet list of anything useful that fits nowhere else: a known cause, a workaround, the run or log where it was seen, other places that may have the same bug. When nothing is known yet, a single bullet: `N/A.`
 
+**Never use Notes for related work**, such as what this follows, what it builds on or what comes next. It doesn't help anyone do the work. Something that has to be finished first goes in Blockers, and only there. Leave the rest out.
+
 ### Leave these alone
 
 - A Bug has **no Why, Definition of Done or Technical Decisions**. Don't fill them even where the screen shows them.
@@ -125,6 +127,7 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - Expected Behaviour says what should be seen, with nothing about the fix.
 - Actual Behaviour quotes the error or failure exactly.
 - Blockers and Notes are filled in, with `N/A.` when empty.
+- Notes doesn't mention earlier, later or related work.
 - Every blocker says why it blocks, and each one that is a work item is also linked as "is blocked by".
 - No Why, Definition of Done, Technical Decisions or acceptance criteria, and nothing from these fields in the description.
 - `scripts/check_work_item.py` passes on the draft and on the read-back.

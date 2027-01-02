@@ -59,6 +59,8 @@ When the blocker is another work item, link its key here and also add a _Jira_ l
 
 A bullet list of anything useful that fits nowhere else. When the Sub-task is new this is almost always a single bullet: `N/A.`
 
+**Never use Notes for related work**, such as what this follows, what it builds on or what comes next. It doesn't help anyone do the work. Something that has to be finished first goes in Blockers, and only there. Leave the rest out.
+
 ### Leave these alone
 
 - A Sub-task has **no Why, Definition of Done or Technical Decisions**. The screen may show those fields; leave them empty, since the parent holds them. Older Sub-tasks (AA-8 to AA-12) filled them in. New ones don't.
@@ -93,6 +95,7 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - The summary is Title Case, starts with a verb, doesn't repeat the parent's context and has no full stop.
 - The description is one sentence, with the application name in italics.
 - Blockers and Notes are filled in, with `N/A.` when empty, and Blockers links any sibling it waits on.
+- Notes doesn't mention earlier, later or related work.
 - Every blocker says why it blocks, and each one that is a work item is also linked as "is blocked by".
 - Why, Definition of Done and Technical Decisions are left empty.
 - Sibling Sub-tasks don't overlap, and together they cover the parent.

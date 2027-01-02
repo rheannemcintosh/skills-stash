@@ -105,7 +105,9 @@ A blocker that is another work item or Epic also gets a _Jira_ link once the Epi
 
 ### Notes
 
-A bullet list of anything useful that fits nowhere else, such as the list of CVEs a security patch fixes with a link to the source (CC-90), or later Epics that build on this one. Nested bullets are fine for a grouped list. Otherwise a single bullet: `N/A.`
+A bullet list of anything useful that fits nowhere else, such as the list of CVEs a security patch fixes with a link to the source (CC-90). Nested bullets are fine for a grouped list. Otherwise a single bullet: `N/A.`
+
+**Never use Notes for related work**, such as what this follows, what it builds on or what comes next. It doesn't help anyone do the work. Something that has to be finished first goes in Blockers, and only there. Leave the rest out.
 
 ### Dates and the rest
 
@@ -175,6 +177,7 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - Every Exit Criterion is a checkable end state for the whole Epic.
 - If the Epic makes the `README` wrong, updating it is in Scope and Exit Criteria, and in one of the work items if they were written too.
 - Blockers and Notes are filled in, with `N/A.` when empty.
+- Notes doesn't mention earlier, later or related work.
 - Every blocker says why it blocks, and each one that is a work item or Epic has a matching "is blocked by" link.
 - It has a colour: `dark_grey` for a yearly _Dependabot_ Epic, and one from `scripts/pick_colour.py` for any other.
 - No Why, Definition of Done or Technical Decisions, and nothing from these sections in the description.

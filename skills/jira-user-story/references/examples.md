@@ -32,8 +32,7 @@ These were written before the current table layout, so in _Jira_ their tables lo
 * N/A.
 
 **Notes:**
-* _Jev_ uses the description when suggesting a sub-category in CC-127, an emoji in CC-144, and a category in CC-145.
-* A future MCP server could also share the description.
+* N/A.
 
 ## New view of existing data: CC-122
 

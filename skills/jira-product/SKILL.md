@@ -77,6 +77,8 @@ When the blocker is another work item, link its key here and also add a _Jira_ l
 
 A bullet list of anything useful that fits nowhere else, such as a skill or template to use for the deliverable. When the work item is new this is almost always a single bullet: `N/A.`
 
+**Never use Notes for related work**, such as what this follows, what it builds on or what comes next. It doesn't help anyone do the work. Something that has to be finished first goes in Blockers, and only there. Leave the rest out.
+
 ### Leave these alone
 
 - A Product work item has **no Why, Definition of Done or Technical Decisions**. Its type has none of those fields.
@@ -113,6 +115,7 @@ Any tool that can call the Jira REST API works: an Atlassian MCP connector (`cre
 - The description is one sentence with an em dash, with the application name in italics, and no `### Output` heading.
 - Desired Outcome names the files in the pull request and lists what the document covers, one bullet per part.
 - Blockers and Notes are filled in, with `N/A.` when empty.
+- Notes doesn't mention earlier, later or related work.
 - Every blocker says why it blocks, and each one that is a work item is also linked as "is blocked by".
 - No Why, Definition of Done or Technical Decisions, and nothing from these sections in the description.
 - `scripts/check_work_item.py` passes on the draft and on the read-back.
