@@ -46,6 +46,7 @@ Follow the `pull-request` skill's format, changing only what needs it:
 - Tick what Step 2 showed to be true. Take out the sentence explaining unticked items if there are none left.
 - Match any criterion that was changed in _Jira_.
 - Leave only the coding agent in Notes. If another note says something a reader needs, move it into Work first. Keep any the user wrote or asked for.
+- Take out anything in the description about what the change builds on or follows, or what to merge first, unless the user wrote or asked for it. Leave the criteria as they are.
 - Assign it to the user, and add the epic's label, if either is missing.
 
 **For a pull request _Dependabot_ opened,** only add the assignee and the epic's label. Nothing assigns it before this, as the workflow that names and labels it doesn't. Leave its description alone: it is _Dependabot_'s, and doesn't follow the format.
