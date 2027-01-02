@@ -80,6 +80,8 @@ Put application, product and language names in italics (`_Jira_`, `_Laravel_`), 
 
 Start with one to three short paragraphs on **what changed and what it means for whoever uses it**, readable without opening the diff. Don't list files or walk through the code. For a Bug, say what used to go wrong and what happens now.
 
+**Describe this change only.** Don't say what it builds on, follows or comes before, or what has to be merged first, here or anywhere else in the description. It says nothing about what changed, and a merge order is out of date as soon as the other pull request is merged. If another one really does have to be merged first, tell the user in your reply (Step 8). A criterion that names another work item is still copied as it is.
+
 Two parts can follow, in this order:
 
 1. **`### Why`**, only when the reason isn't clear from the work itself. Most pull requests don't need it. Keep it to a few sentences.
@@ -122,7 +124,7 @@ Only say something was tested if it was. If a test fails or couldn't be run, say
 
 **Only the agent that did the work:** `- **Coding Agent Used:** [Claude Code](https://claude.com/claude-code)`. If several did, name each.
 
-Don't add anything else unless the user asks for it. Decisions, history, statistics, follow-up work and things left out don't go here. If a reader needs one to understand the change, put it in a sentence in Work. Otherwise tell the user in your reply. If the user does ask for a note, pass `--extra-notes` to the script.
+Don't add anything else unless the user asks for it. Decisions, history, statistics, related or follow-up work and things left out don't go here. If a reader needs a decision or something left out to understand the change, put it in a sentence in Work. Otherwise tell the user in your reply. If the user does ask for a note, pass `--extra-notes` to the script.
 
 **Leave out any other credit**, such as a "Generated with" footer or a `Co-Authored-By` line, even if your tool adds one by default.
 
@@ -199,7 +201,7 @@ gh pr view <number> --json title,body,assignees,labels | python3 scripts/check_p
 
 This also checks the assignee and the epic's label. Pass `--no-epic` if the work item has no epic.
 
-Give the user the link, one or two sentences on what it does, and anything left unticked.
+Give the user the link, one or two sentences on what it does, and anything left unticked. If another pull request has to be merged first, say which and why.
 
 **Never merge it,** approve it or turn on auto-merge, even when every check passes. That is the user's decision. Leave the work item's status alone too.
 
@@ -207,6 +209,7 @@ Give the user the link, one or two sentences on what it does, and anything left 
 
 - The title and heading are the work item's key and exact summary, and the key came from the branch, the conversation or the user.
 - Work says what changed in plain words, and there is a Why only if it was needed.
+- Nothing in the description says what the change builds on or follows, or what to merge first. The user was told in the reply if the order matters.
 - The checklist has the right heading for the type and every criterion, in the work item's wording.
 - Every item was checked. Every tick was seen to be true, and anything unticked can't be checked yet and is explained.
 - Testing is numbered steps a reviewer can follow, claims nothing that wasn't run, and never points to a file on the branch.
