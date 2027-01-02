@@ -57,6 +57,8 @@ That skill asks you to show the draft and wait. The yes from Step 1 already cove
 
 **Never edit the installed copy of a skill**, such as one under `~/.claude/plugins`. The edit would skip review, and the next update would replace it. Leave the clone's main checkout alone too, as the user may have work in it.
 
+First move the work item to In Progress in _Jira_, so the board shows it is being worked on. Then:
+
 1. **Make a worktree** from the latest `main`, with the branch named after the bare work item key:
 
    ```
@@ -109,5 +111,5 @@ When the user says it is merged, or you see that it is:
 - The change is on its own branch in a worktree, and neither the main checkout nor the installed copy was edited.
 - The rule was changed everywhere it appears, with nothing left contradicting it.
 - Nothing private from another project is in the change, work item, commits or pull request.
-- The tests pass, and the work item is assigned to the user.
+- The tests pass, and the work item is assigned to the user and was moved to In Progress when the change was started.
 - The pull request is open and left for the user to merge, or it is merged and installed.
